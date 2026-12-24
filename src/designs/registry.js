@@ -86,4 +86,9 @@ export const designs = [
     colors: ['#f0541e', '#f5b02e', '#0d5f5c'], bar: { bg: '#3a1a10', fg: '#fff0d8', accent: '#f5b02e' },
     load: () => import('./vinyl/index.jsx'),
   },
+  {
+    id: 'manual', name: { uk: 'Інструкція', en: 'Flat-pack manual', sq: 'Udhëzues montimi' },
+    colors: ['#111111', '#ffffff', '#8a8a8a'], bar: { bg: '#ffffff', fg: '#111111', accent: '#111111' },
+    load: () => import('./manual/index.jsx'),
+  },
 ];
