@@ -66,4 +66,9 @@ export const designs = [
     colors: ['#b27c46', '#d1172c', '#f4efe1'], bar: { bg: '#11181d', fg: '#ffffff', accent: '#ff5a66' },
     load: () => import('./detective/index.jsx'),
   },
+  {
+    id: 'mosaic', name: { uk: 'Мозаїка Дурреса', en: 'Durrës mosaic', sq: 'Mozaiku i Durrësit' },
+    colors: ['#20272d', '#dba03c', '#a63d22'], bar: { bg: '#20272d', fg: '#f0e7d4', accent: '#dba03c' },
+    load: () => import('./mosaic/index.jsx'),
+  },
 ];
