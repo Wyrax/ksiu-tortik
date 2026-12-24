@@ -71,4 +71,9 @@ export const designs = [
     colors: ['#20272d', '#dba03c', '#a63d22'], bar: { bg: '#20272d', fg: '#f0e7d4', accent: '#dba03c' },
     load: () => import('./mosaic/index.jsx'),
   },
+  {
+    id: 'glass', name: { uk: 'Вітраж', en: 'Stained glass', sq: 'Vitrazh' },
+    colors: ['#1c4fd6', '#d4143c', '#ffc52e'], bar: { bg: '#171b30', fg: '#f2f4fb', accent: '#ffc52e' },
+    load: () => import('./glass/index.jsx'),
+  },
 ];
