@@ -61,4 +61,9 @@ export const designs = [
     colors: ['#007a7a', '#c3c3c3', '#000080'], bar: { bg: '#000080', fg: '#ffffff', accent: '#ffd96a' },
     load: () => import('./retro/index.jsx'),
   },
+  {
+    id: 'detective', name: { uk: 'Хто з’їв торт?', en: 'Who ate the cake?', sq: 'Kush e hëngri tortën?' },
+    colors: ['#b27c46', '#d1172c', '#f4efe1'], bar: { bg: '#11181d', fg: '#ffffff', accent: '#ff5a66' },
+    load: () => import('./detective/index.jsx'),
+  },
 ];
