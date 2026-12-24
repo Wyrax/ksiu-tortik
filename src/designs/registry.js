@@ -11,4 +11,9 @@ export const designs = [
     colors: ['#2a0f3f', '#8b36bd', '#ffcf7d'], bar: { bg: '#150720', fg: '#f1e2ff', accent: '#ffcf7d' },
     load: () => import('./velvet/index.jsx'),
   },
+  {
+    id: 'showcase', name: { uk: 'М’ятна вітрина', en: 'Mint shop window', sq: 'Vitrina mente' },
+    colors: ['#8bd6ba', '#0c4a41', '#cf1f3e'], bar: { bg: '#07332d', fg: '#eafff6', accent: '#ffd98a' },
+    load: () => import('./showcase/index.jsx'),
+  },
 ];

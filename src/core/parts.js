@@ -5,6 +5,9 @@ import { contacts } from '../data/site-overrides.js';
 
 /** Категорії з рядками цін: { id, title, description, rows: [{ id, label, note, price, patch }], patch } */
 export function menuData({ t, x, money, num }) {
+  // Короткий цінник: у тортів ціна залежить від виду, тож лише найменша вага.
+  const hint = (c, rows) => (c.id === 'cake' ? t('unit.fromKg', { n: num(Math.min(...c.variants.map((v) => v.minSize))) })
+    : !rows.length ? t('price.ask') : rows.length > 1 ? t('price.from', { p: rows[0].price }) : rows[0].price);
   return categories.map((c) => {
     const patch = { category: c.id };
     let rows = [];
@@ -16,7 +19,7 @@ export function menuData({ t, x, money, num }) {
     } else if (c.sizes.some((s) => sizePrice(c.id, s.value) != null)) {
       rows = c.sizes.map((s) => ({ id: String(s.value), label: x(s.title), note: '', price: money(sizePrice(c.id, s.value)), patch: { category: c.id, ...(c.sizes.length > 1 ? { size: s.value } : {}) } }));
     }
-    return { id: c.id, title: x(c.title), description: x(c.description), rows, price: rows.length ? null : t('price.ask'), patch };
+    return { id: c.id, title: x(c.title), description: x(c.description), rows, price: rows.length ? null : t('price.ask'), hint: hint(c, rows), patch };
   });
 }
 

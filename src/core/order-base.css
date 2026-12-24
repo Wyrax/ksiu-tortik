@@ -25,7 +25,7 @@
 :where(.ob input[type='search'], .ob input[type='text'], .ob textarea, .ob-raw) { font: inherit; color: inherit; width: 100%; box-sizing: border-box; padding: 12px 14px; }
 :where(.ob textarea) { resize: vertical; }
 :where(.ob-field) { display: grid; gap: 10px; margin-top: 14px; }
-:where(.ob-sub) { margin: 16px 0 8px; font: inherit; font-weight: 700; }
+.ob .ob-sub { margin: 18px 0 8px; font: inherit; font-weight: 700; }
 :where(.ob-hint) { margin: 0; }
 :where(.ob-nav) { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
 :where(.ob-nav button, .ob-copy, .ob-reset, .ob-send-main) { font: inherit; cursor: pointer; padding: 12px 20px; }
