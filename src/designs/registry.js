@@ -26,4 +26,9 @@ export const designs = [
     colors: ['#5a28dd', '#cdbaff', '#a9f5d8'], bar: { bg: '#2a0f66', fg: '#ffffff', accent: '#a9f5d8' },
     load: () => import('./glaze/index.jsx'),
   },
+  {
+    id: 'toy', name: { uk: 'Іграшковий торт', en: 'Toy cake', sq: 'Torta lodër' },
+    colors: ['#8fe8c6', '#6b3fd4', '#ffd23f'], bar: { bg: '#2c1a57', fg: '#ffffff', accent: '#ffd23f' },
+    load: () => import('./toy/index.jsx'),
+  },
 ];
