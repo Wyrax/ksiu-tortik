@@ -6,4 +6,9 @@ export const designs = [
     colors: ['#2a1458', '#a98be0', '#c2297b'], bar: { bg: '#1c0d3f', fg: '#efe6ff', accent: '#f3c969' },
     load: () => import('./blueberry/index.jsx'),
   },
+  {
+    id: 'velvet', name: { uk: 'Оксамитова ніч', en: 'Velvet night', sq: 'Nata e kadifes' },
+    colors: ['#2a0f3f', '#8b36bd', '#ffcf7d'], bar: { bg: '#150720', fg: '#f1e2ff', accent: '#ffcf7d' },
+    load: () => import('./velvet/index.jsx'),
+  },
 ];

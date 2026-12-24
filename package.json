@@ -1,7 +1,7 @@
 {
   "name": "ksiu-tortik",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "Сайт кондитерської «Ксютортик»",
   "scripts": {
@@ -15,9 +15,28 @@
     "ship": "node scripts/ship.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/commissioner": "^5.3.1",
+    "@fontsource-variable/geologica": "^5.3.1",
+    "@fontsource-variable/golos-text": "^5.3.1",
+    "@fontsource-variable/handjet": "^5.3.2",
+    "@fontsource-variable/literata": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource-variable/shantell-sans": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "@fontsource/balsamiq-sans": "^5.3.1",
+    "@fontsource/kurale": "^5.3.1",
+    "@fontsource/lobster": "^5.3.1",
+    "@fontsource/montserrat-alternates": "^5.3.1",
+    "@fontsource/rubik-mono-one": "^5.3.1",
+    "@fontsource/yeseva-one": "^5.3.1",
+    "@react-three/fiber": "^9.8.2",
     "motion": "^15.0.3",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
