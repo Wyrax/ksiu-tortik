@@ -96,4 +96,9 @@ export const designs = [
     colors: ['#ffcb1f', '#3aa52f', '#e5262c'], bar: { bg: '#43230f', fg: '#ffffff', accent: '#ffcb1f' },
     load: () => import('./garden/index.jsx'),
   },
+  {
+    id: 'xray', name: { uk: 'Рентген', en: 'X-ray room', sq: 'Rreze X' },
+    colors: ['#04101d', '#4c93c4', '#d9141e'], bar: { bg: '#0a1622', fg: '#ffffff', accent: '#8fdcff' },
+    load: () => import('./xray/index.jsx'),
+  },
 ];
