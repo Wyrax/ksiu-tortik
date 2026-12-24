@@ -2,15 +2,15 @@ import '@fontsource/lobster/cyrillic-400.css';
 import '@fontsource/lobster/latin-400.css';
 import '@fontsource/lobster/latin-ext-400.css';
 import '@fontsource-variable/golos-text/wght.css';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../core/AppContext.jsx';
 import { VersionNote } from '../../core/ui.jsx';
 import { Art, artFor } from '../../core/Art.jsx';
-import { business, decorStyles, photoSrc, tagOrder } from '../../core/catalog.js';
-import { useCalm, useFillings, useNarrow } from '../../core/hooks.js';
+import { business, decorStyles } from '../../core/catalog.js';
+import { useCalm, useNarrow } from '../../core/hooks.js';
 import { OrderSteps, OrderSummary } from '../../core/OrderBuilder.jsx';
 import { contactLinks, contacts, menuData } from '../../core/parts.js';
-import { Photo } from '../../core/Photo.jsx';
+import { Flavours } from './Flavours.jsx';
 import { Glitter } from './Glitter.jsx';
 import logo from './logo.webp';
 import logoSmall from './logo-640.webp';
@@ -20,9 +20,6 @@ const copy = {
   bite: { uk: 'Відкусіть перші', en: 'Take the first bite', sq: 'Kafshoni të parët' },
   lead: { uk: 'Торти, після яких на губах лишається трохи золота. Печемо вдома в Дурресі, до вашої дати.', en: 'Cakes that leave a little gold on your lips. Home-baked in Durrës for your date.', sq: 'Torta që ju lënë pak ar në buzë. Të pjekura në shtëpi në Durrës, për datën tuaj.' },
   menu: { uk: 'Меню', en: 'Menu', sq: 'Menyja' },
-  sheet: { uk: 'Плівка: 48 кадрів', en: 'The film: 48 frames', sq: 'Filmi: 48 kuadro' },
-  sheetLead: { uk: 'Ведіть лупою, щоб побачити колір. Натисніть на кадр, і ми його надрукуємо.', en: 'Move the loupe to see the colour. Click a frame and we’ll print it.', sq: 'Lëvizni lupën për të parë ngjyrën. Klikoni një kuadër dhe ne e printojmë.' },
-  sheetTouch: { uk: 'Торкніться кадру, і ми його надрукуємо в кольорі.', en: 'Tap a frame and we’ll print it in colour.', sq: 'Prekni një kuadër dhe ne e printojmë me ngjyra.' },
   decor: { uk: 'Останній штрих', en: 'The finishing touch', sq: 'Prekja e fundit' },
   order: { uk: 'Ваш торт', en: 'Your cake', sq: 'Torta juaj' },
   end: { uk: 'До смачної зустрічі', en: 'See you over cake', sq: 'Shihemi me tortë' },
@@ -83,61 +80,6 @@ function Menu() {
   );
 }
 
-function Print({ f }) {
-  const { t, x, startOrder } = useApp();
-  return (
-    <div className="gd-print">
-      <div className="gd-paper" key={f.id}><Photo id={f.id} alt={x(f.title)} sizes="(max-width: 1000px) 92vw, 440px" /></div>
-      <h3>{x(f.title)}</h3><p>{x(f.description)}</p>
-      <button type="button" className="gd-btn" data-order={f.id} onClick={() => startOrder({ category: 'cake', variant: 'biscuit', filling: f.id })}>{t('fillings.order')}</button>
-    </div>
-  );
-}
-
-function Film() {
-  const { t, x } = useApp();
-  const { list, tag, setTag, query, setQuery, reset } = useFillings();
-  const [pick, setPick] = useState(() => list.find((f) => f.id === 'truffle') ?? list[0]);
-  const tablet = useNarrow(1160); const phone = useNarrow(620);
-  const per = phone ? 2 : tablet ? 3 : 4;
-  const strips = useMemo(() => Array.from({ length: Math.ceil(list.length / per) }, (_, i) => list.slice(i * per, i * per + per)), [list, per]);
-  const lens = useRef(null); const sheet = useRef(null);
-  const look = (e) => {
-    const el = lens.current; const frame = e.pointerType === 'mouse' && e.target.closest?.('[data-filling]');
-    if (!frame) { el.classList.remove('is-on'); return; }
-    const pic = frame.querySelector('img').getBoundingClientRect(); const box = sheet.current.getBoundingClientRect(); const zoom = 2.1;
-    const u = Math.min(1, Math.max(0, (e.clientX - pic.left) / pic.width)), v = Math.min(1, Math.max(0, (e.clientY - pic.top) / pic.height));
-    el.style.translate = `${e.clientX - box.left - 95}px ${e.clientY - box.top - 95}px`;
-    el.style.backgroundImage = `url("${photoSrc(frame.dataset.filling, 940)}")`; el.style.backgroundSize = `${pic.width * zoom}px ${pic.height * zoom}px`;
-    el.style.backgroundPosition = `${95 - u * pic.width * zoom}px ${95 - v * pic.height * zoom}px`; el.classList.add('is-on');
-  };
-  return (
-    <section className="gd-film" id="fillings">
-      <div className="gd-film-head"><h2>{x(copy.sheet)}</h2><p>{x(tablet ? copy.sheetTouch : copy.sheetLead)}</p>
-        <div className="gd-filter">
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('fillings.search')} aria-label={t('fillings.search')} />
-          {[null, ...tagOrder].map((g) => <button key={g ?? 'all'} type="button" aria-pressed={tag === g} onClick={() => setTag(g)}>{g ? t(`tag.${g}`) : t('fillings.all')}</button>)}
-        </div></div>
-      <div className="gd-table">
-        <div className="gd-sheet" ref={sheet} onPointerMove={look} onPointerLeave={() => lens.current.classList.remove('is-on')}>
-          {strips.map((s, i) => (
-            <div key={i}>
-              <ul className="gd-strip" style={{ '--n': per, '--tilt': `${[0.35, -0.25, 0.15, -0.4][i % 4]}deg` }}>
-                {s.map((f) => <li key={f.id}><button type="button" data-filling={f.id} aria-pressed={f.id === pick.id} onClick={() => setPick(f)}><Photo id={f.id} sizes="240px" /><span>{x(f.title)}</span>
-                  {f.id === pick.id && <svg className="gd-pencil" viewBox="0 0 200 130" preserveAspectRatio="none" aria-hidden="true"><path d="M30 24C70 2 160 2 186 44c22 40-34 76-96 78C36 124 2 98 10 60 16 34 50 14 104 12c30-1 54 4 70 14" /></svg>}</button></li>)}
-              </ul>
-              {tablet && s.some((f) => f.id === pick.id) && <Print f={pick} />}
-            </div>
-          ))}
-          {!list.length && <div className="gd-none"><p>{t('fillings.none')}</p><button type="button" className="gd-btn" onClick={reset}>{t('fillings.reset')}</button></div>}
-          <div className="gd-loupe" ref={lens} aria-hidden="true" />
-        </div>
-        {!tablet && <Print f={pick} />}
-      </div>
-    </section>
-  );
-}
-
 export default function BlackGold() {
   const { t, x } = useApp();
   const root = useRef(null);
@@ -147,7 +89,7 @@ export default function BlackGold() {
       <Hero />
       <main>
         <Menu />
-        <Film />
+        <Flavours />
         <section className="gd-decor" id="decor">
           <h2>{x(copy.decor)}</h2>
           <ul>{decorStyles.map((d) => <li key={d.id}><Art kind="decor" id={d.id} /><h3>{x(d.title)}</h3>{d.description && <p>{x(d.description)}</p>}<p><b>{t(d.extra ? 'decor.extra' : 'decor.free')}</b></p></li>)}</ul>

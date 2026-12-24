@@ -1,0 +1,59 @@
+import { useEffect, useState } from 'react';
+import { useApp } from '../../core/AppContext.jsx';
+import { cakeFillings, tagOrder } from '../../core/catalog.js';
+import { useFillings, useNarrow } from '../../core/hooks.js';
+import { Photo } from '../../core/Photo.jsx';
+import { Reel } from './Reel.jsx';
+import { CandyBox } from './CandyBox.jsx';
+import { Lipsticks } from './Lipsticks.jsx';
+import './flavours.css';
+
+// Три варіанти блока начинок на вибір. Обраний лишається, решту разом із перемикачем прибрати.
+const variants = {
+  1: { View: Reel, label: { uk: 'Золота плівка', en: 'Golden film', sq: 'Filmi i artë' }, title: { uk: 'Кіно в кольорі', en: 'Now in colour', sq: 'Film me ngjyra' },
+    lead: { uk: '48 кадрів, і кожен можна з’їсти. Оберіть кадр, і він вийде на екран.', en: '48 frames, all of them edible. Pick one and it goes up on the screen.', sq: '48 kuadro, të gjitha për t’u ngrënë. Zgjidhni një dhe del në ekran.' } },
+  2: { View: CandyBox, label: { uk: 'Коробка цукерок', en: 'Box of sweets', sq: 'Kutia me ëmbëlsira' }, title: { uk: 'Коробка з 48 смаків', en: 'A box of 48 flavours', sq: 'Kutia me 48 shije' },
+    lead: { uk: 'Кожна цукерка тут — начинка для вашого торта. Оберіть одну й подивіться на неї в розрізі.', en: 'Every sweet here is a filling for your cake. Pick one to see it sliced open.', sq: 'Çdo ëmbëlsirë këtu është një mbushje për tortën tuaj. Zgjidhni një dhe shihni prerjen.' } },
+  3: { View: Lipsticks, label: { uk: 'Помади', en: 'Lipsticks', sq: 'Buzëkuqët' }, title: { uk: '48 відтінків смаку', en: '48 shades of flavour', sq: '48 nuanca shijeje' },
+    lead: { uk: 'Кожна помада пофарбована справжнім тортом. Який відтінок вам пасує?', en: 'Every lipstick is coloured by a real cake. Which shade suits you?', sq: 'Çdo buzëkuq ka ngjyrën e një torte të vërtetë. Cila nuancë ju shkon?' } },
+};
+const choose = { uk: 'Який варіант блока лишити?', en: 'Which version of this block to keep?', sq: 'Cilin variant të bllokut të mbajmë?' };
+
+const KEY = 'gold-flavours';
+const known = (v) => (variants[v] ? String(v) : null);
+/** Вибір пам'ятає браузер; подія storage передає його сусідньому вікну на сторінці порівняння. */
+function useVariant() {
+  const [v, setV] = useState(() => { let saved = null; try { saved = localStorage.getItem(KEY); } catch { /* приватний режим */ } return known(new URLSearchParams(location.search).get('block')) ?? known(saved) ?? '1'; });
+  useEffect(() => { const other = (e) => e.key === KEY && known(e.newValue) && setV(e.newValue); addEventListener('storage', other); return () => removeEventListener('storage', other); }, []);
+  return [v, (n) => { try { localStorage.setItem(KEY, n); } catch { /* приватний режим */ } setV(n); }];
+}
+
+/** Назва, опис і кнопка обраної начинки. */
+export function Picked({ f, className, short }) {
+  const { t, x, startOrder } = useApp();
+  return (
+    <div className={className} key={f.id}><h3>{x(f.title)}</h3><p>{x(f.description)}</p>
+      <button type="button" className="gd-btn" data-order={f.id} onClick={() => startOrder({ category: 'cake', variant: 'biscuit', filling: f.id })}>{t(short ? 'nav.order' : 'fillings.order')}</button></div>
+  );
+}
+/** На телефоні обране їде внизу екрана, поки гортаєш список. */
+export function Pocket({ f }) {
+  return <div className="gd-pocket"><Photo id={f.id} sizes="120px" /><Picked f={f} short /></div>;
+}
+
+export function Flavours() {
+  const { t, x } = useApp(); const f = useFillings(); const [v, setV] = useVariant(); const compact = useNarrow(1100);
+  const [id, setId] = useState('orange_in_blueberry'); const pick = cakeFillings.find((c) => c.id === id); const { View, title, lead } = variants[v];
+  return (
+    <section className={`gd-fl gd-fl--${v}`} id="fillings">
+      <div className="gd-choice" role="group" aria-label={x(choose)}><span>{x(choose)}</span>{Object.keys(variants).map((n) => <button key={n} type="button" aria-pressed={n === v} onClick={() => setV(n)}>{n}. {x(variants[n].label)}</button>)}</div>
+      <div className="gd-fl-head"><h2>{x(title)}</h2><p>{x(lead)}</p></div>
+      <div className="gd-filter">
+        <input type="search" value={f.query} onChange={(e) => f.setQuery(e.target.value)} placeholder={t('fillings.search')} aria-label={t('fillings.search')} />
+        {[null, ...tagOrder].map((g) => <button key={g ?? 'all'} type="button" data-tag={g ?? 'all'} aria-pressed={f.tag === g} onClick={() => f.setTag(g)}>{g ? t(`tag.${g}`) : t('fillings.all')}</button>)}
+      </div>
+      {!f.list.length && <div className="gd-none"><p>{t('fillings.none')}</p><button type="button" className="gd-btn" onClick={f.reset}>{t('fillings.reset')}</button></div>}
+      <View f={f} pick={pick} setId={setId} compact={compact} />
+    </section>
+  );
+}

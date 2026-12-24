@@ -38,22 +38,9 @@
   & .gd-slab-more li button { width: 100%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 16px; padding: 9px 0; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--fg) 45%, transparent); background: none; text-align: left; cursor: pointer; } & .gd-slab-more b { color: var(--hi); font-weight: 700; } & .gd-slab-more li button:hover span { text-decoration: underline; }
   & .gd-btn--self { background: var(--fg); color: var(--bg); } & .gd-btn--self:hover { color: var(--bg); } & .gd-menu > ul > li:nth-child(even) .gd-btn--self { color: #fff; } & .gd-menu > ul > li:nth-child(even) :focus-visible { outline-color: #0b0b10; }
 
-  /* ── Світловий стіл ── */
-  & .gd-film { background: radial-gradient(90% 60% at 42% 40%, #ffffff, #ececef 60%, #cfcfd3); padding: clamp(60px, 8vw, 120px) var(--pad); } & .gd-film :focus-visible { outline-color: #6d1a2f; }
-  & .gd-film-head > p { font-size: 20px; margin-top: 10px; }
+  /* ── Начинки: flavours.css ── */
   & .gd-filter { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin: 24px 0 38px; } & .gd-filter input { font: inherit; color: inherit; background: none; border: 0; border-bottom: 3px solid var(--black); border-radius: 0; padding: 8px 2px; width: 230px; } & .gd-filter input::placeholder { color: #55555f; }
   & .gd-filter button { border: 0; background: none; padding: 7px 0; cursor: pointer; font-weight: 550; border-bottom: 3px solid transparent; } & .gd-filter button:hover { border-color: var(--gold); } & .gd-filter button[aria-pressed='true'] { border-color: var(--black); font-weight: 750; }
-  & .gd-table { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
-  & .gd-sheet { position: relative; display: grid; gap: 16px; }
-  & .gd-strip { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; padding: 26px 10px; rotate: var(--tilt); width: fit-content; min-width: calc(100% / var(--n)); background: radial-gradient(#0000 0 0), linear-gradient(#0000 0 0), #131318; box-shadow: 0 12px 16px -8px rgb(0 0 0 / 0.45); position: relative; }
-  & .gd-strip::before, & .gd-strip::after { content: ''; position: absolute; left: 0; right: 0; height: 12px; background: repeating-linear-gradient(90deg, transparent 0 7px, #f2f2f4 7px 18px, transparent 18px 25px); } & .gd-strip::before { top: 7px; } & .gd-strip::after { bottom: 7px; }
-  & .gd-strip button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: none; }
-  & .gd-strip img { width: 100%; height: auto; aspect-ratio: 1.42; object-fit: cover; display: block; filter: grayscale(1) sepia(0.28) contrast(1.12) brightness(0.86); transition: filter 0.4s; } & .gd-strip button[aria-pressed='true'] img, & .gd-strip button:focus-visible img { filter: none; }
-  & .gd-strip span { display: block; padding: 7px 3px 3px; color: var(--gold-2); font-size: 14px; font-weight: 550; line-height: 1.2; min-height: 27px; }
-  & .gd-pencil { position: absolute; left: -5%; top: -7px; width: 110%; height: auto; aspect-ratio: 1.42; fill: none; stroke: #ffcf33; stroke-width: 5; stroke-linecap: round; pointer-events: none; z-index: 2; } & .gd-pencil path { vector-effect: non-scaling-stroke; stroke-dasharray: 900; animation: gd-draw 0.8s ease-out; }
-  & .gd-loupe { position: absolute; left: 0; top: 0; width: 190px; height: 190px; border-radius: 50%; pointer-events: none; opacity: 0; scale: 0.7; transition: opacity 0.2s, scale 0.25s; background: #0b0b10 no-repeat; box-shadow: inset 0 0 0 9px #e8b21e, inset 0 0 0 11px #8b5f06, inset 0 12px 26px 6px rgb(255 255 255 / 0.4), 0 22px 30px -8px rgb(0 0 0 / 0.55); z-index: 5; } & .gd-loupe.is-on { opacity: 1; scale: 1; }
-  & .gd-print { position: sticky; top: 76px; display: grid; gap: 14px; justify-items: start; } & .gd-print h3 { font-size: clamp(38px, 3.8vw, 60px); }
-  & .gd-paper { padding: 14px 14px 46px; background: #fff; box-shadow: 0 24px 34px -14px rgb(0 0 0 / 0.5); rotate: 1.6deg; width: 100%; animation: gd-develop 1s ease-out; -webkit-mask: radial-gradient(circle 34px at calc(100% - 4px) 10px, transparent 98%, #000), radial-gradient(circle 30px at calc(100% - 46px) 4px, transparent 98%, #000), radial-gradient(circle 32px at calc(100% - 2px) 56px, transparent 98%, #000), radial-gradient(circle 30px at calc(100% - 34px) 38px, transparent 98%, #000); -webkit-mask-composite: source-in; mask-composite: intersect; } & .gd-paper img { width: 100%; height: auto; aspect-ratio: 1.24; object-fit: cover; display: block; }
   & .gd-none { display: grid; gap: 14px; justify-items: start; }
 
   /* ── Декор: золотий контур на вині ── */
@@ -82,7 +69,7 @@
   & .gd-end { background: var(--shine), var(--black); color: #fff; padding: clamp(80px, 9vw, 140px) var(--pad) 60px; display: grid; gap: 44px; } & .gd-end h2 { color: var(--gold-2); } & .gd-end ul { display: flex; flex-wrap: wrap; gap: 20px clamp(30px, 6vw, 100px); } & .gd-end a { display: grid; color: #fff; text-decoration: none; font: 400 clamp(32px, 3.6vw, 54px)/1.15 'Lobster'; } & .gd-end a:hover { color: var(--gold-2); } & .gd-end a span { font: 500 15.5px/1.4 'Golos Text Variable'; color: #c9c9d2; } & .gd-end p + p { margin-top: 6px; }
 
   @media (max-width: 1160px) {
-    & .gd-table, & .gd-order-row { grid-template-columns: minmax(0, 1fr); } & .gd-print { position: static; padding: 26px 6px 22px; } & .gd-strip button { cursor: pointer; } & .ob-summary { position: static; } & .gd-decor > ul { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 44px; } & .gd-decor li:nth-child(4) { border-left: 0; }
+    & .gd-order-row { grid-template-columns: minmax(0, 1fr); } & .ob-summary { position: static; } & .gd-decor > ul { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 44px; } & .gd-decor li:nth-child(4) { border-left: 0; }
   }
   @media (max-width: 1160px) {
     & .gd-menu > ul { flex-direction: column; height: auto; margin: 0; } & .gd-menu > ul > li { flex: none; } & .gd-menu > ul > li::before { inset: 0 !important; transform: none; } & .gd-slab { position: relative; display: grid; grid-template-columns: minmax(100px, 0.6fr) minmax(0, 1fr); gap: 0 20px; padding: 30px var(--pad) !important; } & .gd-slab .art { grid-row: 1 / span 2; width: 100% !important; } & .gd-slab h3 { margin-top: 0; }
@@ -95,5 +82,3 @@
   }
 }
 @keyframes gd-in { from { opacity: 0; translate: 24px 0; } }
-@keyframes gd-draw { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
-@keyframes gd-develop { from { filter: brightness(2.6) grayscale(1); opacity: 0.4; } }

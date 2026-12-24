@@ -135,6 +135,40 @@ for (const { id, fonts } of designs) {
   });
 }
 
+// «Чорне золото»: три варіанти блока начинок, доки не обрано один.
+for (const block of [1, 2, 3]) {
+  test(`gold, блок начинок ${block}: розміри, мови, доступність`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const [width, height, lang] of [[360, 740, 'uk'], [768, 1024, 'sq'], [1120, 800, 'uk'], [1440, 900, 'en']]) {
+      await page.setViewportSize({ width, height });
+      const problems = await open(page, `gold&block=${block}`, lang);
+      await expect(page.locator(`.gd-fl--${block} [data-filling]`)).toHaveCount(48);
+      await scrollThrough(page);
+      expect([...await overflowing(page), ...await cutHeadings(page), ...problems], `${width} ${lang}`).toEqual([]);
+    }
+    const { violations } = await new AxeBuilder({ page }).include('#fillings').withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.slice(0, 6).map((n) => `${n.target} ${n.any[0]?.message ?? ''}`).join(' | ')}`)).toEqual([]);
+  });
+
+  test(`gold, блок начинок ${block}: фільтр, пошук і замовлення`, async ({ page }) => {
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 860 });
+      await open(page, `gold&block=${block}`);
+      const all = page.locator('#fillings [data-filling]');
+      await page.locator('#fillings [data-tag="citrus"]').first().click();
+      expect(await all.count()).toBeLessThan(48);
+      await page.locator('#fillings [data-tag="all"]').click();
+      await page.locator('#fillings input[type=search]').fill('немає такої');
+      await expect(all).toHaveCount(0);
+      await page.locator('.gd-none button').click();
+      await expect(all).toHaveCount(48);
+      await page.locator('[data-filling="tiramisu"]').click();
+      await page.locator('#fillings [data-order="tiramisu"]').click();
+      await expect(page.locator('.ob-summary [data-line="filling"] dd')).toHaveText('Тірамісу');
+    }
+  });
+}
+
 test('панель «Усі дизайни» показує мініатюру кожного й відкриває вибраний', async ({ page }) => {
   await open(page, designs[0].id);
   await page.getByRole('button', { name: 'Усі дизайни' }).click();
