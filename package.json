@@ -1,7 +1,7 @@
 {
   "name": "ksiu-tortik",
   "private": true,
-  "version": "2.5.0",
+  "version": "2.6.0",
   "type": "module",
   "description": "Сайт кондитерської «Ксютортик»",
   "scripts": {
@@ -43,10 +43,10 @@
     "@fontsource/lobster": "^5.3.1",
     "@fontsource/m-plus-rounded-1c": "^5.3.1",
     "@fontsource/montserrat-alternates": "^5.3.1",
-    "@fontsource/oi": "^5.3.1",
     "@fontsource/oswald": "^5.3.1",
     "@fontsource/philosopher": "^5.3.1",
     "@fontsource/press-start-2p": "^5.3.1",
+    "@fontsource/prosto-one": "^5.3.1",
     "@fontsource/rubik-mono-one": "^5.3.1",
     "@fontsource/spectral": "^5.3.1",
     "@fontsource/tiny5": "^5.3.2",

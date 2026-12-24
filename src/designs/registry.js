@@ -24,7 +24,7 @@ export const designs = [
   {
     id: 'vinyl', name: { uk: 'Платівки', en: 'Vinyl shop', sq: 'Disqe vinili' },
     colors: ['#f0541e', '#f5b02e', '#0d5f5c'], bar: { bg: '#3a1a10', fg: '#fff0d8', accent: '#f5b02e' },
-    fonts: { Oi: ['head'], Mulish: ['text', 'names'] },
+    fonts: { 'Prosto One': ['head'], Mulish: ['text', 'names'] },
     load: () => import('./vinyl/index.jsx'),
   },
   {

@@ -1,4 +1,4 @@
-import '@fontsource/oi/index.css';
+import '@fontsource/prosto-one/400.css';
 import '@fontsource-variable/mulish/index.css';
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../core/AppContext.jsx';
