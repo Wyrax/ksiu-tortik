@@ -16,4 +16,9 @@ export const designs = [
     colors: ['#8bd6ba', '#0c4a41', '#cf1f3e'], bar: { bg: '#07332d', fg: '#eafff6', accent: '#ffd98a' },
     load: () => import('./showcase/index.jsx'),
   },
+  {
+    id: 'embroidery', name: { uk: 'М’ятна вишиванка', en: 'Mint embroidery', sq: 'Qëndisma mente' },
+    colors: ['#cdeee0', '#0c5a4b', '#c81e5a'], bar: { bg: '#0c5a4b', fg: '#ffffff', accent: '#ff9dc0' },
+    load: () => import('./embroidery/index.jsx'),
+  },
 ];

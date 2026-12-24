@@ -11,13 +11,13 @@ page.on('console', (m) => { if (m.type() === 'error') console.log('console:', m.
 page.on('pageerror', (e) => console.log('pageerror:', e.message));
 await page.goto(`${process.env.BASE ?? 'http://localhost:5173/'}?design=${design}&lang=${lang}`);
 await page.locator('#design .ob').waitFor();
-await page.waitForTimeout(2200);
+await page.waitForTimeout(1600);
 const total = await page.evaluate(() => document.documentElement.scrollHeight);
 const step = height - 46;
 const shots = [];
 for (let i = Number(from); i < Number(from) + Number(count) && i * step < total - 60; i++) {
   await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), i * step);
-  await page.waitForTimeout(650);
+  await page.waitForTimeout(420);
   shots.push(await page.screenshot());
 }
 if (process.env.ORDER) {

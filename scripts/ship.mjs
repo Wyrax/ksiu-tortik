@@ -1,13 +1,15 @@
-// Нова версія сайту: перевірки → +0.1 → CHANGELOG → коміт → пуш у main.
+// Нова версія сайту: перевірки → +0.1 → CHANGELOG → коміт у main. Пуш — окремо, можна за кілька версій одразу.
 //
 //   npm run ship -- "Що змінилося; можна кілька пунктів через крапку з комою"
 //   npm run ship -- "…" --trailer "Co-Authored-By: Ім'я <пошта>"
+//   npm run ship -- "…" --push      те саме й одразу опублікувати
 import { execFileSync, spawn } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const args = process.argv.slice(2);
 const at = args.indexOf('--trailer');
 const trailer = at >= 0 ? args.splice(at, 2)[1] : null;
+const push = args.includes('--push') && !!args.splice(args.indexOf('--push'), 1);
 const note = args.join(' ').trim();
 if (!note) { console.error('Опишіть зміни: npm run ship -- "Що змінилося"'); process.exit(1); }
 
@@ -41,5 +43,5 @@ writeFileSync('CHANGELOG.md', log.replace(head, `${head}\n## ${label}\n\n${items
 
 git('add', '-A');
 git('commit', '-m', `${label}: ${note}`, ...(trailer ? ['-m', trailer] : []));
-git('push', 'origin', 'main');
-console.log(`${label} опубліковано: ${git('log', '-1', '--oneline')}`);
+if (push) git('push', 'origin', 'main');
+console.log(`${label} ${push ? 'опубліковано' : 'закомічено, ще не опубліковано'}: ${git('log', '-1', '--oneline')}`);
