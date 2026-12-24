@@ -81,4 +81,9 @@ export const designs = [
     colors: ['#8ed468', '#ffd23f', '#0f55c8'], bar: { bg: '#1b1f5a', fg: '#ffffff', accent: '#ffd23f' },
     load: () => import('./city/index.jsx'),
   },
+  {
+    id: 'vinyl', name: { uk: 'Платівки', en: 'Vinyl shop', sq: 'Disqe vinili' },
+    colors: ['#f0541e', '#f5b02e', '#0d5f5c'], bar: { bg: '#3a1a10', fg: '#fff0d8', accent: '#f5b02e' },
+    load: () => import('./vinyl/index.jsx'),
+  },
 ];
