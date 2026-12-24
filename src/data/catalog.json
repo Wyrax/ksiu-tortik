@@ -1,0 +1,1131 @@
+{
+  "business": {
+    "currency": "ALL",
+    "timezone": "Europe/Tirane",
+    "minDaysAhead": 1,
+    "bookingDays": 30,
+    "timeSlots": [
+      "08:00–09:00",
+      "09:00–10:00",
+      "10:00–11:00",
+      "11:00–12:00",
+      "12:00–13:00",
+      "13:00–14:00",
+      "14:00–15:00",
+      "15:00–16:00",
+      "16:00–17:00",
+      "17:00–18:00",
+      "18:00–19:00",
+      "19:00–20:00"
+    ],
+    "weightNote": {
+      "uk": "Фактична вага готового виробу може відрізнятися від обраної до 300 г.",
+      "en": "The actual weight of the finished cake may differ from the selected one by up to 300 g."
+    },
+    "about": {
+      "uk": "Домашні торти та десерти ручної роботи. Готуємо з натуральних інгредієнтів під ваше свято 💛",
+      "en": "Homemade cakes and handmade desserts, made with natural ingredients for your celebration 💛"
+    }
+  },
+  "decor": [
+    {
+      "id": "minimal",
+      "title": {
+        "uk": "Мінімалізм",
+        "en": "Minimalism"
+      },
+      "description": {
+        "uk": "Прості акуратні деталі",
+        "en": "Simple, neat details"
+      },
+      "extra": false
+    },
+    {
+      "id": "berries",
+      "title": {
+        "uk": "Ягоди та фрукти (сезонні / несезонні)",
+        "en": "Berries and fruit (seasonal / out of season)"
+      },
+      "extra": true
+    },
+    {
+      "id": "chocolate",
+      "title": {
+        "uk": "Шоколадний декор",
+        "en": "Chocolate decor"
+      },
+      "extra": true
+    },
+    {
+      "id": "flowers",
+      "title": {
+        "uk": "Квіти",
+        "en": "Flowers"
+      },
+      "description": {
+        "uk": "Живі або мастичні квіти",
+        "en": "Fresh or fondant flowers"
+      },
+      "extra": true
+    },
+    {
+      "id": "photo_print",
+      "title": {
+        "uk": "Фотодрук",
+        "en": "Photo print"
+      },
+      "description": {
+        "uk": "Їстівний вафельний друк",
+        "en": "Edible wafer paper print"
+      },
+      "question": {
+        "uk": "Напишіть, з яким героєм має бути фотодрук. Наприклад: Щенячий патруль, Ельза.",
+        "en": "Which character should be on the photo print? For example: Paw Patrol, Elsa."
+      },
+      "extra": true
+    },
+    {
+      "id": "custom",
+      "title": {
+        "uk": "Індивідуальний",
+        "en": "Custom"
+      },
+      "description": {
+        "uk": "Опишіть ідею в коментарі або надішліть фото-приклад",
+        "en": "Describe your idea in a comment or send a reference photo"
+      },
+      "extra": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "cake",
+      "title": {
+        "uk": "Торти",
+        "en": "Cakes"
+      },
+      "item": {
+        "uk": "Торт",
+        "en": "Cake"
+      },
+      "description": {
+        "uk": "Класичні торти на вагу для будь-якого свята.",
+        "en": "Classic cakes sold by weight for any celebration."
+      },
+      "pricing": "per_kg",
+      "price": 3303,
+      "steps": [
+        "variant",
+        "filling",
+        "size",
+        "decor",
+        "inscription",
+        "reference_photo"
+      ],
+      "variantLabel": {
+        "uk": "Вид",
+        "en": "Type"
+      },
+      "sizes": [
+        {
+          "value": 1.5
+        },
+        {
+          "value": 2
+        },
+        {
+          "value": 2.5
+        },
+        {
+          "value": 3
+        },
+        {
+          "value": 4
+        },
+        {
+          "value": 5
+        }
+      ],
+      "variants": [
+        {
+          "id": "biscuit",
+          "title": {
+            "uk": "Бісквітний",
+            "en": "Sponge"
+          },
+          "description": {
+            "uk": "Бісквітні коржі з начинкою на ваш вибір.",
+            "en": "Sponge layers with the filling of your choice."
+          },
+          "minSize": 2
+        },
+        {
+          "id": "medovik",
+          "title": {
+            "uk": "Медовик",
+            "en": "Honey cake"
+          },
+          "description": {
+            "uk": "Медові коржі з ніжним сметанним кремом.",
+            "en": "Honey layers with a delicate sour cream frosting."
+          },
+          "price": 1001,
+          "minSize": 1.5,
+          "chooseFilling": false
+        },
+        {
+          "id": "napoleon",
+          "title": {
+            "uk": "Наполеон",
+            "en": "Napoleon"
+          },
+          "description": {
+            "uk": "Тонкі листкові коржі із заварним кремом.",
+            "en": "Thin puff pastry layers with custard."
+          },
+          "price": 2002,
+          "minSize": 1.7,
+          "chooseFilling": false
+        }
+      ],
+      "fillings": [
+        {
+          "id": "apricot",
+          "title": {
+            "uk": "Абрикоска",
+            "en": "Apricot & Chocolate"
+          },
+          "description": {
+            "uk": "Шоколадний бісквіт, конфітюр абрикосовий та вишневий, крем на основі сиру та білого шоколаду та шоколадний ніжний мус.",
+            "en": "Chocolate sponge cake, apricot and cherry confit, cream based on cheese and white chocolate, and a delicate chocolate mousse."
+          }
+        },
+        {
+          "id": "orange_blueberry",
+          "title": {
+            "uk": "Апельсин чорниця",
+            "en": "Orange Blueberry"
+          },
+          "description": {
+            "uk": "Ванільний корж зі сметанково-сирним кремом, прошарки чорниці та ніжний вершковий мус з апельсиновим пюре.",
+            "en": "Vanilla sponge cake with cream cheese frosting, layers of blueberries and a delicate cream mousse with orange puree."
+          }
+        },
+        {
+          "id": "orange_in_blueberry",
+          "title": {
+            "uk": "Апельсинка в чорниці",
+            "en": "Orange & Blueberry"
+          },
+          "description": {
+            "uk": "Ніжні ванільні бісквітні коржі гармонійно поєднуються з повітряним чорничним мусом та яскравим апельсиновим прошарком. Легка ягідна кислинка і цитрусова свіжість створюють витончений та збалансований смак.",
+            "en": "Delicate vanilla sponge layers are paired with airy blueberry mousse and a vibrant orange filling. A subtle berry tartness and refreshing citrus notes create an elegant and perfectly balanced flavor."
+          }
+        },
+        {
+          "id": "banana_straw",
+          "title": {
+            "uk": "Банан полуниця",
+            "en": "Banana Strawberry"
+          },
+          "description": {
+            "uk": "Ванільні бісквіти та ніжні вершкові муси з додаванням пюре та шматків банану і полуниці.",
+            "en": "Vanilla sponge layers and delicate creamy mousses with banana puree, pieces of banana and strawberry."
+          }
+        },
+        {
+          "id": "banana_boom",
+          "title": {
+            "uk": "Банановий бум",
+            "en": "Banana Boom"
+          },
+          "description": {
+            "uk": "Шоколадний та ванільний бісквіт з шоколадним кремом Пломбір, ніжна карамель з арахісом, банановий мус та смак карамелізованого банана.",
+            "en": "Chocolate and vanilla sponge cake with chocolate Plombir cream, delicate caramel with peanuts, banana mousse and the taste of caramelized banana."
+          }
+        },
+        {
+          "id": "white_snickers",
+          "title": {
+            "uk": "Білий снікерс",
+            "en": "White Snickers"
+          },
+          "description": {
+            "uk": "Ванільний бісквіт просочений згущеним молоком, прошарок з арахісом, крем на маслі та легка начинка з вершків, згущеного молока та арахісу.",
+            "en": "Vanilla sponge soaked in condensed milk, peanut layer, buttercream and a light filling with cream, condensed milk and peanuts."
+          }
+        },
+        {
+          "id": "vanilla_plombir",
+          "title": {
+            "uk": "Ваніль пломбір",
+            "en": "Vanilla Plombir"
+          },
+          "description": {
+            "uk": "Ванільні бісквіти з ванільним мусом та мусом пломбір гармонійно поєднуються з ягодами чорниці та полуниці.",
+            "en": "Vanilla sponge layers with vanilla mousse and plombir mousse perfectly combined with blueberries and strawberries."
+          }
+        },
+        {
+          "id": "bear_north",
+          "title": {
+            "uk": "Ведмедик на півночі",
+            "en": "Bear in the North"
+          },
+          "description": {
+            "uk": "Ніжні шоколадні та ванільні коржі на мигдальному борошні, сирний мус із додаванням фундука та насичений шоколадно-горіховий прошарок з горіхами кеш'ю.",
+            "en": "Delicate chocolate and vanilla sponge layers made with almond flour, cream cheese mousse with hazelnuts, and a rich chocolate-nut filling with cashew nuts."
+          }
+        },
+        {
+          "id": "rainbow",
+          "title": {
+            "uk": "Веселка",
+            "en": "Rainbow"
+          },
+          "description": {
+            "uk": "Різнокольоровий бісквіт, просочений сиропом на згущеному молоці, прошарок малини та ніжний сирний мус на згущенці.",
+            "en": "Colorful sponge layers soaked with condensed milk syrup, a layer of raspberry and delicate cream cheese mousse on condensed milk."
+          }
+        },
+        {
+          "id": "pear_peanut",
+          "title": {
+            "uk": "Груша-арахіс",
+            "en": "Pear-Peanut"
+          },
+          "description": {
+            "uk": "Шоколадно-арахісові коржі, прошарок з грушки та мус з додаванням чорниці.",
+            "en": "Chocolate-peanut sponge layers with pear filling and mousse with the addition of blueberries."
+          }
+        },
+        {
+          "id": "pear_blueberry",
+          "title": {
+            "uk": "Груша чорниця",
+            "en": "Pear Blueberry"
+          },
+          "description": {
+            "uk": "Шоколадно-ванільні коржі, крем Пломбір, заварний шоколад, мус чорниці та прошарок груші.",
+            "en": "Chocolate and vanilla sponge layers, Plombir cream, custard chocolate, blueberry mousse and a layer of pear."
+          }
+        },
+        {
+          "id": "ladys_caprice",
+          "title": {
+            "uk": "Дамський каприз",
+            "en": "Lady's Caprice"
+          },
+          "description": {
+            "uk": "Смачні коржі з шоколаду, родзинок, маку та горіхів, об’єднані сметанково-сирним кремом.",
+            "en": "Delicious layers with chocolate, raisins, poppy seeds and nuts, combined with a creamy sour cream and cheese filling."
+          }
+        },
+        {
+          "id": "custard_orange",
+          "title": {
+            "uk": "Заварний апельсин",
+            "en": "Custard Orange"
+          },
+          "description": {
+            "uk": "Шоколадні бісквітні коржі просочені соком апельсину та ніжний вершково-заварний крем з додаванням апельсинового курду.",
+            "en": "Chocolate sponge cake layers soaked with orange juice and a delicate custard cream with orange curd."
+          }
+        },
+        {
+          "id": "custard_choco",
+          "title": {
+            "uk": "Заварний шоколад",
+            "en": "Custard Chocolate"
+          },
+          "description": {
+            "uk": "Коржі на білках з додаванням шоколаду. Заварний крем на молоці.",
+            "en": "Meringue-based layers with chocolate. Custard cream made with milk."
+          }
+        },
+        {
+          "id": "coffee_pear",
+          "title": {
+            "uk": "Кава груша",
+            "en": "Coffee Pear"
+          },
+          "description": {
+            "uk": "Кавові ніжні коржі, вершковий мус з додаванням кави та карамелізована груша і ніжний крем на основі вершкового сиру та кави.",
+            "en": "Coffee soft sponge layers, creamy mousse with a hint of coffee, caramelized pears and a delicate cream cheese and coffee based cream."
+          }
+        },
+        {
+          "id": "caramel_banana",
+          "title": {
+            "uk": "Карамелізований банан",
+            "en": "Caramelized Banana"
+          },
+          "description": {
+            "uk": "Ніжні ванільні коржі поєднані кремом чіз на маслі та карамелізованими бананчиками, доповнюють крем чіз.",
+            "en": "Delicate vanilla sponge layers combined with cream cheese frosting on butter and caramelized bananas, complemented by cream cheese."
+          }
+        },
+        {
+          "id": "kiwi",
+          "title": {
+            "uk": "Ківі",
+            "en": "Kiwi"
+          },
+          "description": {
+            "uk": "Класичні коржі, поєднані з полуничним мусом та желейний прошарок з ківі і шматочками полуниці.",
+            "en": "Classic sponge layers combined with strawberry mousse and a kiwi jelly layer with pieces of strawberry."
+          }
+        },
+        {
+          "id": "lemon_cherry",
+          "title": {
+            "uk": "Лимон вишня",
+            "en": "Lemon Cherry"
+          },
+          "description": {
+            "uk": "Шоколадні коржі із заварним кремом Пломбір, шоколад, ніжний лимонний мус, конфітюр вишні та банановий мус зі шматочками банану.",
+            "en": "Chocolate sponge layers with Plombir custard cream, chocolate, delicate lemon mousse, cherry confit and banana mousse with pieces of banana."
+          }
+        },
+        {
+          "id": "poppy_walnut",
+          "title": {
+            "uk": "Мак горіх",
+            "en": "Poppy Walnut"
+          },
+          "description": {
+            "uk": "Ванільні коржі з вершковим мусом та шматками полуниці. Та мегасмачна начинка з маку та волоського горіху.",
+            "en": "Vanilla sponge layers with strawberry mousse and pieces of strawberry. And an incredibly delicious filling made with poppy seeds and walnuts."
+          }
+        },
+        {
+          "id": "poppy_lemon",
+          "title": {
+            "uk": "Мак лимон",
+            "en": "Poppy Lemon"
+          },
+          "description": {
+            "uk": "Класично-макові коржі та сметанково-сирний крем з ніжним мусом лимона, конфітюр з ягідок чорниці.",
+            "en": "Classic poppy seed layers and sour cream cheese cream with delicate lemon mousse, blueberry confit."
+          }
+        },
+        {
+          "id": "poppy_delight",
+          "title": {
+            "uk": "Макова смакота",
+            "en": "Poppy Delight"
+          },
+          "description": {
+            "uk": "Ніжні макові коржі, просочені лимонним соком та лимонно-сирний крем.",
+            "en": "Tender poppy sponge layers soaked with lemon juice and lemon-cream cheese frosting."
+          }
+        },
+        {
+          "id": "raspberry_tender",
+          "title": {
+            "uk": "Малинова ніжність",
+            "en": "Raspberry Tenderness"
+          },
+          "description": {
+            "uk": "Ванільні коржі з мусом малинового пюре та вершково-сирним мусом на згущеному молоці. Це поєднання створює ніжний, збалансований смак із приємною малиновою ноткою.",
+            "en": "Vanilla sponge cake layers with raspberry puree mousse and cream cheese mousse with sweetened condensed milk. This combination creates a delicate, well-balanced flavor with a pleasant raspberry note."
+          }
+        },
+        {
+          "id": "mega_lemon",
+          "title": {
+            "uk": "Мега лимон",
+            "en": "Mega Lemon"
+          },
+          "description": {
+            "uk": "Ванільні коржі гармонійно поєднались зі сметанково-творожним кремом ніжним мусом з лимонного соку, соковитий персик з лимонним курдом та прослойка з соковитої груші.",
+            "en": "Vanilla sponge layers beautifully combined with sour cream and cream cheese frosting, tender lemon mousse, juicy peach with lemon curd and a layer of juicy pear."
+          }
+        },
+        {
+          "id": "carrot",
+          "title": {
+            "uk": "Морквяний",
+            "en": "Carrot Cake"
+          },
+          "description": {
+            "uk": "Ніжний морквяний торт із кремом чіз у середині, поєднаний з прошарком манго та карамелізованим волоським горіхом.",
+            "en": "Tender carrot cake with cream cheese, mango and caramelized walnuts."
+          }
+        },
+        {
+          "id": "mint_lemon",
+          "title": {
+            "uk": "М’ята лимон",
+            "en": "Mint Lemon"
+          },
+          "description": {
+            "uk": "Шоколадні шифонові коржі з мегасмачним м’ятним мусом та молочним мусом на молочному шоколаді з ноткою кисленького лимонного курду.",
+            "en": "Chocolate chiffon layers with a delicious mint mousse and milk mousse made with milk chocolate and a hint of tangy lemon curd."
+          }
+        },
+        {
+          "id": "mint_straw",
+          "title": {
+            "uk": "М’ята полуниця",
+            "en": "Mint Strawberry"
+          },
+          "description": {
+            "uk": "Біленькі коржі конфітюр з полуницею та ніжний мус із м’яти ніжно смакуватиме зі сметанковим кремом.",
+            "en": "Light sponge layers with strawberry confit and delicate mint mousse pair perfectly with sour cream frosting."
+          }
+        },
+        {
+          "id": "red_velvet",
+          "title": {
+            "uk": "Оксамит",
+            "en": "Velvet"
+          },
+          "description": {
+            "uk": "Ніжні бісквітні мегавологі коржі зі сметанково-сирним кремом та прошарками вишні і малини.",
+            "en": "Delicate, ultra-moist sponge layers with cream cheese frosting and cherry & raspberry filling."
+          }
+        },
+        {
+          "id": "orbit",
+          "title": {
+            "uk": "Орбіта",
+            "en": "Orbit"
+          },
+          "description": {
+            "uk": "Ванільно-макові бісквітні коржі із заварним кремом на молоці та соковитим прошарком малини.",
+            "en": "Vanilla poppy seed sponge layers with delicate milk custard and a juicy raspberry filling."
+          }
+        },
+        {
+          "id": "oreo",
+          "title": {
+            "uk": "Орео",
+            "en": "Oreo"
+          },
+          "description": {
+            "uk": "Шифонові шоколадні коржі з кремом чіз та печивом Орео та смачненька карамель.",
+            "en": "Chocolate chiffon layers with cream cheese, Oreo cookies and delicious caramel."
+          }
+        },
+        {
+          "id": "peach",
+          "title": {
+            "uk": "Персик",
+            "en": "Peach"
+          },
+          "description": {
+            "uk": "Ніжний ванільний бісквіт із заварним кремом на сметані та соковитими прошарками персика. Покриття — крем-чіз.",
+            "en": "Delicate vanilla sponge layers with sour cream custard and juicy peach filling. Finished with cream cheese frosting."
+          }
+        },
+        {
+          "id": "drunken_cherry",
+          "title": {
+            "uk": "П’яна вишня",
+            "en": "Drunken Cherry"
+          },
+          "description": {
+            "uk": "Мегашоколадні соковиті коржі із масляним кремом на згущеному молоці та соковита вишня.",
+            "en": "Mega chocolate moist layers with butter cream made with condensed milk and juicy cherries."
+          }
+        },
+        {
+          "id": "raffaello",
+          "title": {
+            "uk": "Рафаело",
+            "en": "Raffaello"
+          },
+          "description": {
+            "uk": "Класичні білі коржі, просочені кокосовим сиропом, ніжний заварний крем на молоці та манці з горіхом фундука і мегасмачним кокосовим прошарком створюють улюблений смак цукерок Рафаело.",
+            "en": "Classic vanilla sponge layers soaked with coconut syrup, delicate milk custard cream with hazelnuts and a rich coconut filling recreate the beloved taste of Raffaello candies."
+          }
+        },
+        {
+          "id": "cheese_cherry_peach",
+          "title": {
+            "uk": "Сирковий",
+            "en": "Cheesecake Cherry & Peach"
+          },
+          "description": {
+            "uk": "Шоколадні бісквітні коржі поєднані з ніжним кремом на основі сиру та вершків. Прошарки вишні та персика гармонійно доповнюють вершково-сирний мус зі шматочками полуниці, створюючи насичений і водночас легкий смак.",
+            "en": "Chocolate sponge layers are combined with a delicate cream based on cheese and cream. Cherry and peach fillings are complemented by a creamy cheese mousse with pieces of strawberry, creating a rich yet light flavor."
+          }
+        },
+        {
+          "id": "snickers",
+          "title": {
+            "uk": "Снікерс",
+            "en": "Snickers"
+          },
+          "description": {
+            "uk": "Шоколадні коржі просочені згущеним молоком, ніжний крем чіз на маслі, прошарок з арахісу та начинка з вершків і згущеного молока з додаванням арахісу.",
+            "en": "Chocolate sponge layers soaked with condensed milk, delicate cream cheese frosting, a layer of peanuts and a creamy condensed milk filling with roasted peanuts."
+          },
+          "price": 3503
+        },
+        {
+          "id": "tiramisu",
+          "title": {
+            "uk": "Тірамісу",
+            "en": "Tiramisu"
+          },
+          "description": {
+            "uk": "Класичні коржі просочені кавою та ніжний вершковий крем з додаванням маскарпоне та крихтів шоколаду.",
+            "en": "Classic sponge layers soaked in coffee, with a delicate creamy mascarpone frosting and chocolate chips."
+          }
+        },
+        {
+          "id": "truffle",
+          "title": {
+            "uk": "Трюфель",
+            "en": "Truffle"
+          },
+          "description": {
+            "uk": "Мегашоколадний тортник, шоколадні коржі та шоколадний збитий ганаш.",
+            "en": "Mega chocolate cake, chocolate sponge layers and whipped chocolate ganache."
+          }
+        },
+        {
+          "id": "pistachio_rasp",
+          "title": {
+            "uk": "Фісташка малина",
+            "en": "Pistachio Raspberry"
+          },
+          "description": {
+            "uk": "Ніжні коржі з додаванням фісташкової пасти, мегасмачний фісташковий крем та прошарки з ягід малини.",
+            "en": "Delicate layers with pistachio paste, rich pistachio cream and raspberry layers."
+          },
+          "price": 4003
+        },
+        {
+          "id": "fruity",
+          "title": {
+            "uk": "Фруктик",
+            "en": "Fruity"
+          },
+          "description": {
+            "uk": "Шоколадний бісквіт, просочений полуничним сиропом. Ніжний крем чіз поєднується з ягодами чорниці та полуниці, а малиновий прошарок додає приємної ягідної кислинки та яскравого смаку.",
+            "en": "Chocolate sponge cake soaked in strawberry syrup. Delicate cream cheese is combined with blueberries and strawberries, while a raspberry layer adds a pleasant berry tartness and vibrant flavor."
+          }
+        },
+        {
+          "id": "fruit_mix",
+          "title": {
+            "uk": "Фруктовий мікс",
+            "en": "Fruit Mix"
+          },
+          "description": {
+            "uk": "Класичний корж, заварний крем пломбір, прошарок персика, банановий мус із шматками банану та шматочками ківі.",
+            "en": "Classic sponge cake, custard cream plombir, layer of peach, banana mousse with pieces of banana and kiwi."
+          }
+        },
+        {
+          "id": "cheese_hazelnut",
+          "title": {
+            "uk": "Чіз фундук",
+            "en": "Hazelnut Cheesecake"
+          },
+          "description": {
+            "uk": "Шоколадні коржі гармонійно поєднались з прослойкою на апельсиновому соці та шматками апельсину, ніжний крем чіз та смачна карамель з фундуком.",
+            "en": "Chocolate sponge layers combined with orange sauce and pieces of orange, delicate cheesecake cream and delicious hazelnut caramel."
+          }
+        },
+        {
+          "id": "black_forest",
+          "title": {
+            "uk": "Чорний ліс",
+            "en": "Black Forest"
+          },
+          "description": {
+            "uk": "Ніжні вологі шоколадні коржі з легким вершковим кремом та соковитою вишенькою.",
+            "en": "Delicate moist chocolate sponge layers with light creamy frosting and juicy cherries."
+          }
+        },
+        {
+          "id": "blueberry",
+          "title": {
+            "uk": "Чорничка",
+            "en": "Blueberry"
+          },
+          "description": {
+            "uk": "Ніжний ванільний бісквіт із кремом на сирі та білому шоколаді, ягодами чорниці та апельсиновим прошарком.",
+            "en": "Delicate vanilla sponge layers with white chocolate cream cheese frosting, blueberries and a refreshing orange jelly layer."
+          }
+        },
+        {
+          "id": "choco_peanut",
+          "title": {
+            "uk": "Шоколад арахіс",
+            "en": "Chocolate Peanut"
+          },
+          "description": {
+            "uk": "Шоколадно-арахісові коржі, ніжний шоколадний крем Пломбір, та ніжний мус на апельсиновому соці.",
+            "en": "Chocolate and peanut sponge layers, delicate chocolate Plombir cream, and a light mousse in orange juice."
+          }
+        },
+        {
+          "id": "choco_condensed",
+          "title": {
+            "uk": "Шоколад-згущенка",
+            "en": "Chocolate & Condensed Milk"
+          },
+          "description": {
+            "uk": "Ванільні бісквітні коржі, просочені згущеним молоком, у поєднанні з двома ніжними мусами. Шоколадний мус із крихтами шоколаду та легкий мус на згущеному молоці створюють гармонійний і насичений смак.",
+            "en": "Vanilla sponge layers soaked with condensed milk, combined with two delicate mousses. A rich chocolate mousse with chocolate pieces and a light condensed milk mousse create a perfectly balanced flavor."
+          }
+        },
+        {
+          "id": "choco_plombir",
+          "title": {
+            "uk": "Шоколадний пломбір",
+            "en": "Chocolate Ice Cream"
+          },
+          "description": {
+            "uk": "Шифонові шоколадні коржі та мегашоколадний заварний крем Пломбір на сметані.",
+            "en": "Chocolate chiffon sponge layers and rich chocolate custard cream Plombir with sour cream."
+          }
+        },
+        {
+          "id": "spinach",
+          "title": {
+            "uk": "Шпинатний",
+            "en": "Spinach"
+          },
+          "description": {
+            "uk": "Коржі з додаванням шпинату, просочений зеленим чаєм, легкий крем з вершків та цілі ягоди чорниці і малини.",
+            "en": "Spinach-infused layers, soaked with green tea, light cream with whipped cream and whole blueberries and raspberries."
+          }
+        },
+        {
+          "id": "berry_cheesecake",
+          "title": {
+            "uk": "Ягідний чізкейк",
+            "en": "Berry Cheesecake"
+          },
+          "description": {
+            "uk": "Класичні коржі з кремом чіз та конфітюром з малини і меганіжний чізкейк з додаванням чорниці.",
+            "en": "Classic sponge layers with cream cheese and raspberry confit and a super tender cheesecake with blueberries."
+          }
+        },
+        {
+          "id": "berry_lemon",
+          "title": {
+            "uk": "Ягода лимон",
+            "en": "Berry Lemon"
+          },
+          "description": {
+            "uk": "Ванільні бісквітні коржі в поєднанні зі сметанково-сирним кремом та ягодами чорниці, ніжний лимонний мус та прошарок ожини.",
+            "en": "Vanilla sponge layers combined with cream cheese frosting, blueberries, delicate lemon mousse and a blackberry filling."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bento",
+      "title": {
+        "uk": "Бенто-торти",
+        "en": "Bento cakes"
+      },
+      "item": {
+        "uk": "Бенто-торт",
+        "en": "Bento cake"
+      },
+      "description": {
+        "uk": "Маленькі торти для невеликого свята або подарунка.",
+        "en": "Small cakes for a little celebration or a gift."
+      },
+      "pricing": "per_kg",
+      "steps": [
+        "filling",
+        "size",
+        "decor",
+        "inscription",
+        "reference_photo"
+      ],
+      "sizeLabel": {
+        "uk": "Розмір",
+        "en": "Size"
+      },
+      "sizes": [
+        {
+          "value": 0.6,
+          "title": {
+            "uk": "Маленький (~550–600 г)",
+            "en": "Small (~550–600 g)"
+          },
+          "price": 2200
+        },
+        {
+          "value": 1,
+          "title": {
+            "uk": "Великий (~1 кг)",
+            "en": "Large (~1 kg)"
+          },
+          "price": 3200
+        }
+      ],
+      "variants": [],
+      "fillings": [
+        {
+          "id": "snickers",
+          "title": {
+            "uk": "Снікерс",
+            "en": "Snickers"
+          },
+          "description": {
+            "uk": "Шоколадні коржі просочені згущеним молоком, ніжний крем чіз на маслі, прошарок з арахісу та начинка з вершків і згущеного молока з додаванням арахісу.",
+            "en": "Chocolate sponge layers soaked with condensed milk, delicate cream cheese frosting, a layer of peanuts and a creamy condensed milk filling with roasted peanuts."
+          }
+        },
+        {
+          "id": "pistachio_rasp",
+          "title": {
+            "uk": "Фісташка малина",
+            "en": "Pistachio Raspberry"
+          },
+          "description": {
+            "uk": "Ніжні коржі з додаванням фісташкової пасти, мегасмачний фісташковий крем та прошарки з ягід малини.",
+            "en": "Delicate layers with pistachio paste, rich pistachio cream and raspberry layers."
+          }
+        },
+        {
+          "id": "vanilla_straw",
+          "title": {
+            "uk": "Ваніль-полуниця",
+            "en": "Vanilla & Strawberry"
+          },
+          "description": {
+            "uk": "Ванільний бісквіт, полуничне конфі, вершковий крем.",
+            "en": "Vanilla sponge, strawberry confit, cream frosting."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cupcakes",
+      "title": {
+        "uk": "Капкейки",
+        "en": "Cupcakes"
+      },
+      "item": {
+        "uk": "Капкейки",
+        "en": "Cupcakes"
+      },
+      "description": {
+        "uk": "Капкейки з начинкою та кремовою шапочкою, продаються наборами.",
+        "en": "Cupcakes with a filling and a cream top, sold in sets."
+      },
+      "pricing": "per_piece",
+      "steps": [
+        "filling",
+        "size",
+        "decor",
+        "reference_photo"
+      ],
+      "fillingLabel": {
+        "uk": "Смак",
+        "en": "Flavor"
+      },
+      "sizes": [
+        {
+          "value": 6
+        },
+        {
+          "value": 12
+        }
+      ],
+      "variants": [],
+      "fillings": [
+        {
+          "id": "choco_caramel",
+          "title": {
+            "uk": "Шоколад-карамель",
+            "en": "Chocolate Caramel"
+          },
+          "description": {
+            "uk": "Шоколадне тісто, солона карамель всередині.",
+            "en": "Chocolate batter with salted caramel inside."
+          },
+          "price": 250
+        },
+        {
+          "id": "vanilla_berry",
+          "title": {
+            "uk": "Ваніль-ягоди",
+            "en": "Vanilla & Berries"
+          },
+          "description": {
+            "uk": "Ванільне тісто, ягідне конфі.",
+            "en": "Vanilla batter, berry confit."
+          },
+          "price": 230
+        },
+        {
+          "id": "red_velvet",
+          "title": {
+            "uk": "Червоний оксамит",
+            "en": "Red Velvet"
+          },
+          "description": {
+            "uk": "Оксамитове тісто, крем-чіз.",
+            "en": "Red velvet batter, cream cheese."
+          },
+          "price": 250
+        }
+      ]
+    },
+    {
+      "id": "mousse",
+      "title": {
+        "uk": "Мусові тістечка",
+        "en": "Mousse desserts"
+      },
+      "item": {
+        "uk": "Мусові тістечка",
+        "en": "Mousse desserts"
+      },
+      "description": {
+        "uk": "Мусові тістечка у формі куба або серця.",
+        "en": "Mousse desserts shaped as a cube or a heart."
+      },
+      "pricing": "per_piece",
+      "steps": [
+        "variant",
+        "filling",
+        "size"
+      ],
+      "fillingLabel": {
+        "uk": "Смак",
+        "en": "Flavor"
+      },
+      "sizes": [
+        {
+          "value": 8
+        },
+        {
+          "value": 12
+        },
+        {
+          "value": 16
+        }
+      ],
+      "variants": [
+        {
+          "id": "cube",
+          "title": {
+            "uk": "Куб",
+            "en": "Cube"
+          }
+        },
+        {
+          "id": "heart",
+          "title": {
+            "uk": "Серце",
+            "en": "Heart"
+          }
+        }
+      ],
+      "fillings": [
+        {
+          "id": "choco_orange_nut",
+          "title": {
+            "uk": "Шоколад-апельсин-фундук",
+            "en": "Chocolate Orange Hazelnut"
+          },
+          "price": 350,
+          "variants": [
+            "cube"
+          ]
+        },
+        {
+          "id": "strawberry_lime",
+          "title": {
+            "uk": "Полуниця-лайм",
+            "en": "Strawberry & Lime"
+          },
+          "price": 350,
+          "variants": [
+            "cube"
+          ]
+        },
+        {
+          "id": "cherry_choco",
+          "title": {
+            "uk": "Вишня-шоколад",
+            "en": "Cherry & Chocolate"
+          },
+          "price": 350,
+          "variants": [
+            "cube"
+          ]
+        },
+        {
+          "id": "mango_passion",
+          "title": {
+            "uk": "Манго-маракуя",
+            "en": "Mango & Passion Fruit"
+          },
+          "description": {
+            "uk": "Тропічний мус з конфі манго-маракуя.",
+            "en": "Tropical mousse with mango and passion fruit confit."
+          },
+          "price": 350,
+          "variants": [
+            "heart"
+          ]
+        },
+        {
+          "id": "three_choco",
+          "title": {
+            "uk": "Три шоколади",
+            "en": "Three Chocolates"
+          },
+          "description": {
+            "uk": "Мус з темного, молочного та білого шоколаду.",
+            "en": "Dark, milk and white chocolate mousse."
+          },
+          "price": 350,
+          "variants": [
+            "heart"
+          ]
+        },
+        {
+          "id": "pistachio_rasp",
+          "title": {
+            "uk": "Фісташка-малина",
+            "en": "Pistachio & Raspberry"
+          },
+          "description": {
+            "uk": "Фісташковий мус з малиновим серцем.",
+            "en": "Pistachio mousse with a raspberry heart."
+          },
+          "price": 380,
+          "variants": [
+            "heart"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set",
+      "title": {
+        "uk": "Сет: бенто + капкейки",
+        "en": "Set: bento + cupcakes"
+      },
+      "item": {
+        "uk": "Сет",
+        "en": "Set"
+      },
+      "description": {
+        "uk": "Бенто-торт на 1 кг і 5 капкейків.",
+        "en": "A 1 kg bento cake and 5 cupcakes."
+      },
+      "pricing": "per_kg",
+      "bundle": true,
+      "steps": [
+        "filling",
+        "variant",
+        "size",
+        "decor",
+        "inscription",
+        "reference_photo"
+      ],
+      "fillingLabel": {
+        "uk": "Начинка бенто",
+        "en": "Bento filling"
+      },
+      "variantLabel": {
+        "uk": "Смак капкейків",
+        "en": "Cupcake flavor"
+      },
+      "sizeLabel": {
+        "uk": "Склад",
+        "en": "Contents"
+      },
+      "sizes": [
+        {
+          "value": 1,
+          "title": {
+            "uk": "Бенто 1 кг + 5 капкейків",
+            "en": "Bento 1 kg + 5 cupcakes"
+          },
+          "price": 3800
+        }
+      ],
+      "variants": [
+        {
+          "id": "choco_caramel",
+          "title": {
+            "uk": "Шоколад-карамель",
+            "en": "Chocolate Caramel"
+          },
+          "description": {
+            "uk": "Шоколадне тісто, солона карамель всередині.",
+            "en": "Chocolate batter with salted caramel inside."
+          },
+          "price": 250
+        },
+        {
+          "id": "vanilla_berry",
+          "title": {
+            "uk": "Ваніль-ягоди",
+            "en": "Vanilla & Berries"
+          },
+          "description": {
+            "uk": "Ванільне тісто, ягідне конфі.",
+            "en": "Vanilla batter, berry confit."
+          },
+          "price": 230
+        },
+        {
+          "id": "red_velvet",
+          "title": {
+            "uk": "Червоний оксамит",
+            "en": "Red Velvet"
+          },
+          "description": {
+            "uk": "Оксамитове тісто, крем-чіз.",
+            "en": "Red velvet batter, cream cheese."
+          },
+          "price": 250
+        }
+      ],
+      "fillings": [
+        {
+          "id": "snickers",
+          "title": {
+            "uk": "Снікерс",
+            "en": "Snickers"
+          },
+          "description": {
+            "uk": "Шоколадні коржі просочені згущеним молоком, ніжний крем чіз на маслі, прошарок з арахісу та начинка з вершків і згущеного молока з додаванням арахісу.",
+            "en": "Chocolate sponge layers soaked with condensed milk, delicate cream cheese frosting, a layer of peanuts and a creamy condensed milk filling with roasted peanuts."
+          }
+        },
+        {
+          "id": "pistachio_rasp",
+          "title": {
+            "uk": "Фісташка малина",
+            "en": "Pistachio Raspberry"
+          },
+          "description": {
+            "uk": "Ніжні коржі з додаванням фісташкової пасти, мегасмачний фісташковий крем та прошарки з ягід малини.",
+            "en": "Delicate layers with pistachio paste, rich pistachio cream and raspberry layers."
+          }
+        },
+        {
+          "id": "vanilla_straw",
+          "title": {
+            "uk": "Ваніль-полуниця",
+            "en": "Vanilla & Strawberry"
+          },
+          "description": {
+            "uk": "Ванільний бісквіт, полуничне конфі, вершковий крем.",
+            "en": "Vanilla sponge, strawberry confit, cream frosting."
+          }
+        }
+      ]
+    }
+  ]
+}

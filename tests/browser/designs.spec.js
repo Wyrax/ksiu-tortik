@@ -1,0 +1,89 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import { designs } from '../../src/designs/registry.js';
+
+const SIZES = [[360, 740], [768, 1024], [1440, 900]];
+
+async function open(page, design, lang = 'uk') {
+  const problems = [];
+  page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|GL Driver/.test(m.text())) problems.push(m.text()); });
+  page.on('pageerror', (e) => problems.push(String(e)));
+  page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
+  await page.goto(`?design=${design}&lang=${lang}`);
+  await page.locator('#design .ob').waitFor();
+  return problems;
+}
+// Прокручуємо сторінку, щоб спрацювали появи й підвантажились фото.
+const scrollThrough = (page) => page.evaluate(async () => {
+  for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * 0.8) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); }
+  scrollTo(0, 0);
+});
+// Елементи з текстом і кнопки, які вилазять за край екрана (крім стрічок, що гортаються).
+const overflowing = (page) => page.evaluate(() => {
+  const inScroller = (el) => { for (let p = el.parentElement; p; p = p.parentElement) { if (p.id === 'design') return false; const o = getComputedStyle(p).overflowX; if (o === 'auto' || o === 'scroll') return true; } return false; };
+  const out = [];
+  if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`сторінка ${document.documentElement.scrollWidth} > ${innerWidth}`);
+  for (const el of document.querySelectorAll('#design :is(h1,h2,h3,h4,p,a,button,label,input,dd,dt,li)')) {
+    if (el.closest('[aria-hidden=true],.vh,[inert]') || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width && (r.right > innerWidth + 2 || r.left < -2) && !inScroller(el)) out.push(`${el.tagName}.${el.className} «${el.textContent.slice(0, 40)}» ${Math.round(r.left)}…${Math.round(r.right)}`);
+  }
+  return out.slice(0, 8);
+});
+
+for (const { id } of designs) {
+  for (const [width, height] of SIZES) {
+    test(`${id} ${width}px: без помилок і вилазів за край`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      const problems = await open(page, id, width === 768 ? 'sq' : width === 360 ? 'uk' : 'en');
+      await scrollThrough(page);
+      expect(await overflowing(page)).toEqual([]);
+      expect(problems).toEqual([]);
+    });
+  }
+
+  test(`${id}: замовлення з конструктора до посилання`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, id);
+    const pick = (v) => page.locator(`.ob .ob-opt[data-value="${v}"]`).click();
+    const step = (s) => expect(page.locator('.ob')).toHaveAttribute('data-step', s);
+    await pick('cake'); await step('variant');
+    await pick('medovik'); await step('size');
+    await pick('2'); await step('decor');
+    await pick('flowers'); await step('inscription');
+    await page.locator('.ob input[type=text]').fill('Марті 5');
+    await page.locator('.ob-next').click(); await step('receive');
+    await pick('delivery'); await step('when');
+    await page.locator('.ob-options--dates .ob-opt').nth(2).click();
+    await page.locator('.ob-options--times .ob-opt').nth(3).click();
+    await page.locator('.ob-next').click(); await step('comment');
+    await page.locator('.ob textarea').fill('Без горіхів');
+    const href = await page.locator('.ob-send-main').first().getAttribute('href');
+    const text = new URL(href).searchParams.get('text');
+    for (const part of ['Торт', 'Медовик', '2 кг', 'Квіти', '«Марті 5»', 'Доставка по Дурресу', '11:00–12:00', 'Без горіхів', '4 600 ALL']) expect(text).toContain(part);
+    await expect(page.locator('.ob-send-main').nth(1)).toHaveAttribute('href', /wa\.me\/380631360125/);
+    await page.locator('.ob-copy').click();
+    expect((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r/g, '')).toBe(text);
+  });
+
+  test(`${id}: з каталогу начинок до конструктора`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page, id);
+    // Кожен дизайн позначає кнопку начинки data-filling, а кнопку замовлення — data-order.
+    const filling = page.locator('[data-filling="tiramisu"]').first();
+    await filling.scrollIntoViewIfNeeded();
+    await filling.click();
+    await page.locator('[data-order="tiramisu"]').first().click();
+    await expect(page.locator('.ob-summary [data-line="filling"] dd')).toHaveText('Тірамісу');
+    await expect(page.locator('.ob')).toHaveAttribute('data-step', 'size');
+  });
+
+  test(`${id}: доступність`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page, id);
+    await scrollThrough(page);
+    const { violations } = await new AxeBuilder({ page }).include('#design').withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.slice(0, 6).map((n) => `${n.target} ${n.any[0]?.message ?? ''}`).join(' | ')}`)).toEqual([]);
+  });
+}

@@ -1,0 +1,195 @@
+// Правки сайту поверх каталогу бота (catalog.json). Повторний імпорт каталогу їх не зітре.
+
+// ── ЦІНИ ────────────────────────────────────────────────────────────────
+// Показуємо лише підтверджені ціни (ALL). Чого тут немає — «ціну уточнюйте».
+//   perUnit — за 1 кг або 1 шт:  '<категорія>', '<категорія>/<вид>' або '<категорія>//<начинка>'
+//   sizes   — фіксована ціна розміру: '<категорія>/<розмір>'
+export const prices = {
+  perUnit: {
+    'cake/medovik': 2300,
+    'cake/napoleon': 2300,
+    // 'cake/biscuit': …          ціна за 1 кг для всіх бісквітних
+    // 'cake//snickers': …        окрема ціна начинки
+    // 'cupcakes//red_velvet': …  ціна за 1 шт
+  },
+  sizes: {
+    'bento/0.6': 2200,
+    'bento/1': 3200,
+    'set/1': 3800,
+  },
+};
+
+// ── КОНТАКТИ ────────────────────────────────────────────────────────────
+export const contacts = {
+  telegram: 'KsySom',
+  whatsapp: '380631360125',
+  whatsappLabel: '+380 63 136 01 25',
+  instagram: 'ksiutortiki',
+  city: { uk: 'Дуррес', en: 'Durrës', sq: 'Durrës' },
+  cityIn: { uk: 'Дурресі', en: 'Durrës', sq: 'Durrës' },
+};
+
+// ── СМАКОВІ ГРУПИ ───────────────────────────────────────────────────────
+// Перший тег — головна група (за нею начинки стоять на полицях).
+export const tagOrder = ['choco', 'berry', 'fruit', 'citrus', 'nuts', 'coffee'];
+export const tags = {
+  apricot: ['fruit', 'choco', 'berry'],
+  orange_blueberry: ['citrus', 'berry'],
+  orange_in_blueberry: ['citrus', 'berry'],
+  banana_straw: ['fruit', 'berry'],
+  banana_boom: ['fruit', 'choco', 'nuts', 'coffee'],
+  white_snickers: ['nuts', 'coffee'],
+  vanilla_plombir: ['berry'],
+  bear_north: ['nuts', 'choco'],
+  rainbow: ['berry'],
+  pear_peanut: ['nuts', 'choco', 'fruit', 'berry'],
+  pear_blueberry: ['fruit', 'choco', 'berry'],
+  ladys_caprice: ['nuts', 'choco'],
+  custard_orange: ['citrus', 'choco'],
+  custard_choco: ['choco'],
+  coffee_pear: ['coffee', 'fruit'],
+  caramel_banana: ['coffee', 'fruit'],
+  kiwi: ['fruit', 'berry'],
+  lemon_cherry: ['citrus', 'choco', 'berry', 'fruit'],
+  poppy_walnut: ['nuts', 'berry'],
+  poppy_lemon: ['citrus', 'berry'],
+  poppy_delight: ['citrus'],
+  raspberry_tender: ['berry'],
+  mega_lemon: ['citrus', 'fruit'],
+  carrot: ['nuts', 'fruit', 'coffee'],
+  mint_lemon: ['citrus', 'choco'],
+  mint_straw: ['berry'],
+  red_velvet: ['berry'],
+  orbit: ['berry'],
+  oreo: ['coffee', 'choco'],
+  peach: ['fruit'],
+  drunken_cherry: ['choco', 'berry'],
+  raffaello: ['nuts'],
+  cheese_cherry_peach: ['fruit', 'choco', 'berry'],
+  snickers: ['nuts', 'choco'],
+  tiramisu: ['coffee', 'choco'],
+  truffle: ['choco'],
+  pistachio_rasp: ['nuts', 'berry'],
+  fruity: ['choco', 'berry'],
+  fruit_mix: ['fruit'],
+  cheese_hazelnut: ['nuts', 'choco', 'citrus', 'coffee'],
+  black_forest: ['choco', 'berry'],
+  blueberry: ['berry', 'citrus'],
+  choco_peanut: ['choco', 'nuts', 'citrus'],
+  choco_condensed: ['choco'],
+  choco_plombir: ['choco'],
+  spinach: ['berry'],
+  berry_cheesecake: ['berry'],
+  berry_lemon: ['berry', 'citrus'],
+};
+
+// ── ВИПРАВЛЕНІ ОПИСИ (українська) ───────────────────────────────────────
+export const ukFixes = {
+  truffle: 'Мегашоколадний торт: шоколадні коржі та збитий шоколадний ганаш.',
+  mega_lemon: 'Ванільні коржі зі сметанково-сирним кремом, ніжний мус із лимонного соку, соковитий персик із лимонним курдом і прошарок із соковитої груші.',
+  tiramisu: 'Класичні коржі, просочені кавою, та ніжний вершковий крем із маскарпоне й крихтами шоколаду.',
+  mint_straw: 'Біленькі коржі, конфітюр із полуницею та ніжний мус із м’яти, які чудово смакують зі сметанковим кремом.',
+  caramel_banana: 'Ніжні ванільні коржі з кремом чіз на маслі та карамелізованими бананчиками.',
+  spinach: 'Коржі зі шпинатом, просочені зеленим чаєм, легкий крем із вершків і цілі ягоди чорниці та малини.',
+  poppy_walnut: 'Ванільні коржі з вершковим мусом і шматками полуниці. І мегасмачна начинка з маку та волоського горіха.',
+  cheese_hazelnut: 'Шоколадні коржі з прошарком на апельсиновому соці та шматками апельсина, ніжний крем чіз і смачна карамель із фундуком.',
+  oreo: 'Шифонові шоколадні коржі з кремом чіз, печивом Орео та смачною карамеллю.',
+  choco_peanut: 'Шоколадно-арахісові коржі, ніжний шоколадний крем Пломбір і легкий мус на апельсиновому соці.',
+};
+
+// ── АЛБАНСЬКА ───────────────────────────────────────────────────────────
+// Чернетка: переклад ще не перевірив носій мови.
+export const sq = {
+  about: 'Torta shtëpie dhe ëmbëlsira të punuara me dorë. I përgatisim me përbërës natyralë për festën tuaj 💛',
+  weightNote: 'Pesha reale e tortës së gatshme mund të ndryshojë deri në 300 g nga ajo e zgjedhur.',
+  decor: {
+    minimal: ['Minimalizëm', 'Detaje të thjeshta dhe të kujdesshme'],
+    berries: ['Fruta pylli dhe fruta (të stinës / jashtë stine)'],
+    chocolate: ['Dekor me çokollatë'],
+    flowers: ['Lule', 'Lule të freskëta ose prej paste sheqeri'],
+    photo_print: ['Printim fotoje', 'Printim i ngrënshëm në letër vafere', 'Cilin personazh dëshironi në printim? Për shembull: Paw Patrol, Elsa.'],
+    custom: ['Individual', 'Përshkruani idenë në koment ose dërgoni një foto shembull'],
+  },
+  categories: {
+    cake: { title: 'Torta', item: 'Tortë', description: 'Torta klasike me peshë për çdo festë.', variantLabel: 'Lloji' },
+    bento: { title: 'Torta bento', item: 'Tortë bento', description: 'Torta të vogla për një festë të vogël ose si dhuratë.', sizeLabel: 'Madhësia' },
+    cupcakes: { title: 'Cupcakes', item: 'Cupcakes', description: 'Cupcakes me mbushje dhe kapele kremi, shiten në komplete.', fillingLabel: 'Shija' },
+    mousse: { title: 'Ëmbëlsira mus', item: 'Ëmbëlsira mus', description: 'Ëmbëlsira mus në formë kubi ose zemre.', fillingLabel: 'Shija' },
+    set: {
+      title: 'Set: bento + cupcakes', item: 'Set', description: 'Një tortë bento 1 kg dhe 5 cupcakes.',
+      fillingLabel: 'Mbushja e bentos', variantLabel: 'Shija e cupcakes', sizeLabel: 'Përmbajtja',
+    },
+  },
+  variants: {
+    biscuit: ['Pandispanjë', 'Shtresa pandispanje me mbushjen që zgjidhni ju.'],
+    medovik: ['Medovik (tortë me mjaltë)', 'Shtresa me mjaltë dhe krem i butë kosi.'],
+    napoleon: ['Napoleon', 'Petë të holla me krem pastiçerie.'],
+    cube: ['Kub'],
+    heart: ['Zemër'],
+  },
+  sizes: {
+    'bento/0.6': 'E vogël (~550–600 g)',
+    'bento/1': 'E madhe (~1 kg)',
+    'set/1': 'Bento 1 kg + 5 cupcakes',
+  },
+  fillings: {
+    apricot: ['Kajsi', 'Pandispanjë çokollate, konfiturë kajsie dhe vishnjeje, krem me djathë dhe çokollatë të bardhë, si dhe mus i butë çokollate.'],
+    orange_blueberry: ['Portokall boronicë', 'Pandispanjë vanilje me krem djathi, shtresa boronice dhe mus i butë kremi me pure portokalli.'],
+    orange_in_blueberry: ['Portokall në boronicë', 'Shtresa të buta vanilje me mus të ajrosur boronice dhe një shtresë të gjallë portokalli. Tharmi i lehtë i frutave dhe freskia e agrumeve krijojnë një shije të ekuilibruar.'],
+    banana_straw: ['Banane luleshtrydhe', 'Pandispanjë vanilje dhe muse të buta kremi me pure dhe copa bananeje e luleshtrydheje.'],
+    banana_boom: ['Banana Boom', 'Pandispanjë çokollate dhe vanilje me krem Plombir çokollate, karamel i butë me kikirikë, mus bananeje dhe shije bananeje të karamelizuar.'],
+    white_snickers: ['Snickers i bardhë', 'Pandispanjë vanilje e njomur me qumësht të kondensuar, shtresë kikirikësh, krem gjalpi dhe mbushje e lehtë me krem, qumësht të kondensuar dhe kikirikë.'],
+    vanilla_plombir: ['Plombir vanilje', 'Pandispanjë vanilje me mus vanilje dhe mus Plombir, e shoqëruar me boronica dhe luleshtrydhe.'],
+    bear_north: ['Ariu në veri', 'Shtresa të buta çokollate dhe vanilje me miell bajameje, mus djathi me lajthi dhe mbushje e pasur çokollate me shqeme.'],
+    rainbow: ['Ylber', 'Pandispanjë shumëngjyrëshe e njomur me shurup qumështi të kondensuar, shtresë mjedre dhe mus i butë djathi.'],
+    pear_peanut: ['Dardhë kikirik', 'Shtresa çokollate dhe kikiriku, mbushje dardhe dhe mus me boronica.'],
+    pear_blueberry: ['Dardhë boronicë', 'Shtresa çokollate dhe vanilje, krem Plombir, krem çokollate, mus boronice dhe shtresë dardhe.'],
+    ladys_caprice: ['Kapriçoja e zonjës', 'Shtresa të shijshme me çokollatë, rrush të thatë, fara lulëkuqeje dhe arra, të bashkuara me krem kosi e djathi.'],
+    custard_orange: ['Krem portokalli', 'Pandispanjë çokollate e njomur me lëng portokalli dhe krem i butë pastiçerie me krem portokalli.'],
+    custard_choco: ['Krem çokollate', 'Shtresa me të bardha veze dhe çokollatë. Krem pastiçerie me qumësht.'],
+    coffee_pear: ['Kafe dardhë', 'Shtresa të buta kafeje, mus kremi me kafe, dardhë e karamelizuar dhe krem i butë djathi me kafe.'],
+    caramel_banana: ['Banane e karamelizuar', 'Shtresa të buta vanilje me krem djathi e gjalpi dhe banane të karamelizuara.'],
+    kiwi: ['Kivi', 'Shtresa klasike me mus luleshtrydheje dhe shtresë xhelatine kivi me copa luleshtrydheje.'],
+    lemon_cherry: ['Limon vishnje', 'Shtresa çokollate me krem Plombir, çokollatë, mus i butë limoni, konfiturë vishnjeje dhe mus bananeje me copa bananeje.'],
+    poppy_walnut: ['Lulëkuqe arrë', 'Shtresa vanilje me mus kremi dhe copa luleshtrydheje. Dhe një mbushje shumë e shijshme me fara lulëkuqeje e arra.'],
+    poppy_lemon: ['Lulëkuqe limon', 'Shtresa klasike me fara lulëkuqeje, krem kosi e djathi, mus i butë limoni dhe konfiturë boronice.'],
+    poppy_delight: ['Kënaqësi lulëkuqeje', 'Shtresa të buta me fara lulëkuqeje, të njomura me lëng limoni, dhe krem djathi me limon.'],
+    raspberry_tender: ['Butësi mjedre', 'Shtresa vanilje me mus mjedre dhe mus djathi me qumësht të kondensuar. Shije e butë dhe e ekuilibruar me një notë mjedre.'],
+    mega_lemon: ['Mega limon', 'Shtresa vanilje me krem kosi e djathi, mus i butë limoni, pjeshkë e lëngshme me krem limoni dhe shtresë dardhe.'],
+    carrot: ['Karotë', 'Tortë e butë karote me krem djathi, shtresë mangoje dhe arra të karamelizuara.'],
+    mint_lemon: ['Mente limon', 'Shtresa shifon çokollate me mus të shijshëm menteje, mus me çokollatë qumështi dhe një notë krem limoni.'],
+    mint_straw: ['Mente luleshtrydhe', 'Shtresa të bardha, konfiturë luleshtrydheje dhe mus i butë menteje me krem kosi.'],
+    red_velvet: ['Kadife', 'Shtresa shumë të njoma pandispanje me krem djathi dhe shtresa vishnjeje e mjedre.'],
+    orbit: ['Orbita', 'Pandispanjë vanilje me fara lulëkuqeje, krem pastiçerie me qumësht dhe shtresë e lëngshme mjedre.'],
+    oreo: ['Oreo', 'Shtresa shifon çokollate me krem djathi, biskota Oreo dhe karamel të shijshëm.'],
+    peach: ['Pjeshkë', 'Pandispanjë e butë vanilje me krem kosi dhe shtresa të lëngshme pjeshke. E mbuluar me krem djathi.'],
+    drunken_cherry: ['Vishnja e dehur', 'Shtresa të njoma me shumë çokollatë, krem gjalpi me qumësht të kondensuar dhe vishnje të lëngshme.'],
+    raffaello: ['Raffaello', 'Shtresa klasike të njomura me shurup kokosi, krem i butë qumështi me lajthi dhe shtresë kokosi: shija e njohur e bonboneve Raffaello.'],
+    cheese_cherry_peach: ['Djathë, vishnje dhe pjeshkë', 'Pandispanjë çokollate me krem të butë djathi, shtresa vishnjeje e pjeshke dhe mus djathi me copa luleshtrydheje. Shije e pasur, por e lehtë.'],
+    snickers: ['Snickers', 'Shtresa çokollate të njomura me qumësht të kondensuar, krem djathi e gjalpi, shtresë kikirikësh dhe mbushje kremi me kikirikë të pjekur.'],
+    tiramisu: ['Tiramisu', 'Shtresa klasike të njomura me kafe dhe krem i butë me maskarpone e copëza çokollate.'],
+    truffle: ['Trufë', 'Tortë me shumë çokollatë: shtresa çokollate dhe ganash i rrahur çokollate.'],
+    pistachio_rasp: ['Fëstëk mjedër', 'Shtresa të buta me pastë fëstëku, krem i pasur fëstëku dhe shtresa mjedre.'],
+    fruity: ['Frutake', 'Pandispanjë çokollate e njomur me shurup luleshtrydheje, krem djathi me boronica e luleshtrydhe dhe shtresë mjedre pak e thartë.'],
+    fruit_mix: ['Miks frutash', 'Shtresë klasike, krem Plombir, shtresë pjeshke, mus bananeje me copa bananeje dhe kivi.'],
+    cheese_hazelnut: ['Djathë lajthi', 'Shtresa çokollate me salcë dhe copa portokalli, krem i butë djathi dhe karamel i shijshëm me lajthi.'],
+    black_forest: ['Pylli i zi', 'Shtresa të njoma çokollate me krem të lehtë dhe vishnje të lëngshme.'],
+    blueberry: ['Boronicë', 'Pandispanjë e butë vanilje me krem djathi e çokollate të bardhë, boronica dhe shtresë portokalli.'],
+    choco_peanut: ['Çokollatë kikirik', 'Shtresa çokollate dhe kikiriku, krem i butë Plombir çokollate dhe mus i lehtë me lëng portokalli.'],
+    choco_condensed: ['Çokollatë dhe qumësht i kondensuar', 'Pandispanjë vanilje e njomur me qumësht të kondensuar dhe dy muse të buta: një me copëza çokollate dhe një me qumësht të kondensuar.'],
+    choco_plombir: ['Plombir çokollate', 'Shtresa shifon çokollate dhe krem i pasur Plombir çokollate me kos.'],
+    spinach: ['Spinaq', 'Shtresa me spinaq të njomura me çaj jeshil, krem i lehtë dhe boronica e mjedra të plota.'],
+    berry_cheesecake: ['Cheesecake me fruta pylli', 'Shtresa klasike me krem djathi, konfiturë mjedre dhe cheesecake shumë i butë me boronica.'],
+    berry_lemon: ['Fruta pylli limon', 'Pandispanjë vanilje me krem djathi, boronica, mus i butë limoni dhe shtresë manaferre.'],
+    vanilla_straw: ['Vanilje luleshtrydhe', 'Pandispanjë vanilje, konfiturë luleshtrydheje, krem pane.'],
+    choco_caramel: ['Çokollatë karamel', 'Brumë çokollate me karamel të kripur brenda.'],
+    vanilla_berry: ['Vanilje me fruta pylli', 'Brumë vanilje, konfiturë frutash pylli.'],
+    'cupcakes/red_velvet': ['Red Velvet', 'Brumë Red Velvet, krem djathi.'],
+    choco_orange_nut: ['Çokollatë, portokall dhe lajthi'],
+    strawberry_lime: ['Luleshtrydhe dhe limetë'],
+    cherry_choco: ['Vishnje dhe çokollatë'],
+    mango_passion: ['Mango dhe frut pasioni', 'Mus tropikal me konfiturë mangoje dhe fruti pasioni.'],
+    three_choco: ['Tri çokollata', 'Mus me çokollatë të zezë, qumështi dhe të bardhë.'],
+    'mousse/pistachio_rasp': ['Fëstëk dhe mjedër', 'Mus fëstëku me zemër mjedre.'],
+  },
+};
