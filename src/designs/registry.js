@@ -46,4 +46,9 @@ export const designs = [
     colors: ['#ff5a3c', '#1f3fd6', '#ffb000'], bar: { bg: '#14123a', fg: '#ffffff', accent: '#ff9ec4' },
     load: () => import('./paper/index.jsx'),
   },
+  {
+    id: 'durres', name: { uk: 'Листівка з Дурреса', en: 'Postcard from Durrës', sq: 'Kartolinë nga Durrësi' },
+    colors: ['#0097ad', '#ff5b45', '#ffcf3f'], bar: { bg: '#0b1440', fg: '#ffffff', accent: '#ffcf3f' },
+    load: () => import('./durres/index.jsx'),
+  },
 ];

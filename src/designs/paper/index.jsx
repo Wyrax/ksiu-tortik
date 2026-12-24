@@ -28,10 +28,10 @@ const copy = {
 const RINGS = [['#ff9ec4', 0.62, 0.05], ['#ffb000', 0.74, 0.055], ['#ff5a3c', 0.87, 0.06], ['#08784a', 1.08, 0.05], ['#1f3fd6', 1.28, 0.055], ['#14123a', 1.52, 0.05]];
 
 function Tunnel() {
-  const { t } = useApp(); const narrow = useNarrow(760); const calm = useCalm(); const ref = useRef(null);
-  const g = narrow ? { w: 390, h: 760, cx: 195, cy: 330, rx: 205, ry: 268, ar: 150, ay: 186, font: 62, span: 116, cake: 0.52, cakeY: 350 } : { w: 1440, h: 860, cx: 720, cy: 470, rx: 590, ry: 392, ar: 492, ay: 326, font: 176, span: 124, cake: 0.8, cakeY: 462 };
+  const { t } = useApp(); const phone = useNarrow(520); const tablet = useNarrow(900); const calm = useCalm(); const ref = useRef(null);
+  const g = phone ? { w: 390, h: 760, cx: 195, cy: 330, rx: 205, ry: 268, ar: 150, ay: 186, font: 62, span: 116, cake: 0.52, cakeY: 350 } : tablet ? { w: 800, h: 860, cx: 400, cy: 440, rx: 340, ry: 372, ar: 274, ay: 286, font: 116, span: 122, cake: 0.74, cakeY: 440 } : { w: 1440, h: 860, cx: 720, cy: 470, rx: 590, ry: 392, ar: 470, ay: 322, font: 166, span: 122, cake: 0.8, cakeY: 462 };
   const box = `0 0 ${g.w} ${g.h}`; const name = [...t('brand')];
-  const rings = useMemo(() => RINGS.map(([color, k, wave], i) => [color, `M-400-400H${g.w + 400}V${g.h + 400}H-400Z${hole(i * 7 + 5, g.cx, g.cy, g.rx * k, g.ry * k, wave, 12 + i * 2)}`]), [narrow]);
+  const rings = useMemo(() => RINGS.map(([color, k, wave], i) => [color, `M-400-400H${g.w + 400}V${g.h + 400}H-400Z${hole(i * 7 + 5, g.cx, g.cy, g.rx * k, g.ry * k, wave, 12 + i * 2)}`]), [phone, tablet]);
   useEffect(() => {
     if (calm) return;
     const el = ref.current; let raf = 0; const p = { x: 0, y: 0, s: 0 };

@@ -32,7 +32,7 @@
   & .gd-menu > ul > li:nth-child(2) { --bg: #e8b21e; --fg: #0b0b10; --hi: #0b0b10; } & .gd-menu > ul > li:nth-child(3) { --bg: #6d1a2f; } & .gd-menu > ul > li:nth-child(4) { --bg: #d3d3d5; --fg: #0b0b10; --hi: #6d1a2f; } & .gd-menu > ul > li:nth-child(5) { --bg: #22222c; }
   & .gd-slab { position: absolute; inset: 0; padding: 46px 4px 40px 72px; display: flex; flex-direction: column; align-items: flex-start; } & .gd-menu .is-on .gd-slab { padding-right: 40px; } & .gd-menu > ul > li:first-child .gd-slab { padding-left: var(--pad); }
   & .gd-slab .art { width: 116px; transition: width 0.5s; flex: none; filter: drop-shadow(0 12px 10px rgb(0 0 0 / 0.4)); } & .gd-menu > ul > li:nth-child(odd) .art { --a-choco: #e8b21e; --a-line: #fff3c4; --a-box: #e8b21e; }
-  & .gd-slab h3 { font-size: clamp(22px, 2vw, 34px); margin-top: 18px; } & .gd-slab h3 button { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; font: inherit; } & .gd-menu .is-on .art { width: 230px; } & .gd-menu .is-on h3 { font-size: clamp(38px, 3.7vw, 60px); }
+  & .gd-slab h3 { font-size: clamp(17px, 1.75vw, 32px); margin-top: 18px; } & .gd-slab h3 button { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; font: inherit; } & .gd-menu .is-on .art { width: 230px; } & .gd-menu .is-on h3 { font-size: clamp(38px, 3.7vw, 60px); }
   & .gd-slab-hint { margin-top: 8px; font-weight: 600; }
   & .gd-slab-more { width: 460px; max-width: 100%; margin-top: 12px; display: grid; gap: 14px; justify-items: start; animation: gd-in 0.5s 0.12s ease-out backwards; } & .gd-slab-more ul { width: 100%; }
   & .gd-slab-more li button { width: 100%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 16px; padding: 9px 0; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--fg) 45%, transparent); background: none; text-align: left; cursor: pointer; } & .gd-slab-more b { color: var(--hi); font-weight: 700; } & .gd-slab-more li button:hover span { text-decoration: underline; }
@@ -81,10 +81,10 @@
   /* ── Кінець ── */
   & .gd-end { background: var(--shine), var(--black); color: #fff; padding: clamp(80px, 9vw, 140px) var(--pad) 60px; display: grid; gap: 44px; } & .gd-end h2 { color: var(--gold-2); } & .gd-end ul { display: flex; flex-wrap: wrap; gap: 20px clamp(30px, 6vw, 100px); } & .gd-end a { display: grid; color: #fff; text-decoration: none; font: 400 clamp(32px, 3.6vw, 54px)/1.15 'Lobster'; } & .gd-end a:hover { color: var(--gold-2); } & .gd-end a span { font: 500 15.5px/1.4 'Golos Text Variable'; color: #c9c9d2; } & .gd-end p + p { margin-top: 6px; }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1160px) {
     & .gd-table, & .gd-order-row { grid-template-columns: minmax(0, 1fr); } & .gd-print { position: static; padding: 26px 6px 22px; } & .gd-strip button { cursor: pointer; } & .ob-summary { position: static; } & .gd-decor > ul { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 44px; } & .gd-decor li:nth-child(4) { border-left: 0; }
   }
-  @media (max-width: 900px) {
+  @media (max-width: 1160px) {
     & .gd-menu > ul { flex-direction: column; height: auto; margin: 0; } & .gd-menu > ul > li { flex: none; } & .gd-menu > ul > li::before { inset: 0 !important; transform: none; } & .gd-slab { position: relative; display: grid; grid-template-columns: minmax(100px, 0.6fr) minmax(0, 1fr); gap: 0 20px; padding: 30px var(--pad) !important; } & .gd-slab .art { grid-row: 1 / span 2; width: 100% !important; } & .gd-slab h3 { margin-top: 0; }
   }
   @media (max-width: 800px) {

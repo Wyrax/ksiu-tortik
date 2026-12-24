@@ -31,7 +31,35 @@ const overflowing = (page) => page.evaluate(() => {
   return out.slice(0, 8);
 });
 
+// Самі літери заголовків, разом із намальованими окремо: рамка заголовка може влазити, а текст ні.
+const cutHeadings = (page) => page.evaluate(() => {
+  const out = [];
+  for (const h of document.querySelectorAll('#design :is(h1,h2,h3)')) {
+    if (h.closest('.vh') || !h.checkVisibility()) continue;
+    const walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let left = Infinity; let right = -Infinity;
+    while (walk.nextNode()) { if (!walk.currentNode.data.trim() || walk.currentNode.parentElement.closest('.vh')) continue; const range = document.createRange(); range.selectNodeContents(walk.currentNode); for (const r of range.getClientRects()) { left = Math.min(left, r.left); right = Math.max(right, r.right); } }
+    if (right > innerWidth + 2 || left < -2) out.push(`${h.tagName} «${(h.getAttribute('aria-label') ?? h.textContent).slice(0, 30)}» ${Math.round(left)}…${Math.round(right)} із ${innerWidth}`);
+  }
+  return out;
+});
+
 for (const { id } of designs) {
+  test(`${id}: заголовки влазять трьома мовами`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // без анімацій, щоб міряти кінцевий вигляд
+    const cut = [];
+    for (const lang of ['uk', 'en', 'sq']) {
+      await open(page, id, lang);
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [360, 600, 768, 1024, 1440, 1920]) {
+        await page.setViewportSize({ width, height: 860 });
+        let found; // сторінка перебудовується не миттєво, тож вада рахується, лише якщо тримається
+        for (let i = 0; i < 10; i++) { await page.waitForTimeout(100); found = await cutHeadings(page); if (!found.length) break; }
+        cut.push(...found.map((c) => `${id} ${lang} ${width}: ${c}`));
+      }
+    }
+    expect(cut).toEqual([]);
+  });
+
   for (const [width, height] of SIZES) {
     test(`${id} ${width}px: без помилок і вилазів за край`, async ({ page }) => {
       await page.setViewportSize({ width, height });

@@ -33,7 +33,7 @@ const copy = {
 function Blocks() {
   const { t } = useApp();
   const name = t('brand');
-  return <h1 className="ty-blocks" aria-label={name}>{[...name].map((c, i) => <span key={i} aria-hidden="true" style={{ '--i': i, '--r': `${[-5, 3, -2, 6, -4, 2, -6, 4, -3, 5][i]}deg` }}>{c}</span>)}</h1>;
+  return <h1 className={`ty-blocks${name.length > 9 ? ' ty-blocks--long' : ''}`} aria-label={name}>{[...name].map((c, i) => <span key={i} aria-hidden="true" style={{ '--i': i, '--r': `${[-5, 3, -2, 6, -4, 2, -6, 4, -3, 5][i]}deg` }}>{c}</span>)}</h1>;
 }
 
 /** Який розділ зараз перед очима. */

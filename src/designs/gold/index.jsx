@@ -54,7 +54,7 @@ function Hero() {
 function Menu() {
   const app = useApp();
   const [open, setOpen] = useState('cake');
-  const flat = useNarrow(900);
+  const flat = useNarrow(1160);
   return (
     <section className="gd-menu" id="menu">
       <h2 className="vh">{app.x(copy.menu)}</h2>
@@ -97,7 +97,7 @@ function Film() {
   const { t, x } = useApp();
   const { list, tag, setTag, query, setQuery, reset } = useFillings();
   const [pick, setPick] = useState(() => list.find((f) => f.id === 'truffle') ?? list[0]);
-  const tablet = useNarrow(1000); const phone = useNarrow(620);
+  const tablet = useNarrow(1160); const phone = useNarrow(620);
   const per = phone ? 2 : tablet ? 3 : 4;
   const strips = useMemo(() => Array.from({ length: Math.ceil(list.length / per) }, (_, i) => list.slice(i * per, i * per + per)), [list, per]);
   const lens = useRef(null); const sheet = useRef(null);
