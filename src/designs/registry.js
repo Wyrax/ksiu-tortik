@@ -41,4 +41,9 @@ export const designs = [
     colors: ['#ffe600', '#e4002b', '#00b3f0'], bar: { bg: '#000000', fg: '#ffffff', accent: '#ffe600' },
     load: () => import('./popart/index.jsx'),
   },
+  {
+    id: 'paper', name: { uk: 'Паперові вирізки', en: 'Paper cut-outs', sq: 'Prerje letre' },
+    colors: ['#ff5a3c', '#1f3fd6', '#ffb000'], bar: { bg: '#14123a', fg: '#ffffff', accent: '#ff9ec4' },
+    load: () => import('./paper/index.jsx'),
+  },
 ];
