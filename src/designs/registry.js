@@ -56,4 +56,9 @@ export const designs = [
     colors: ['#ffd200', '#e4003a', '#0072ce'], bar: { bg: '#111111', fg: '#ffffff', accent: '#ffd200' },
     load: () => import('./metro/index.jsx'),
   },
+  {
+    id: 'retro', name: { uk: 'Ксютортик 95', en: 'Ksiutortik 95', sq: 'Ksiutortik 95' },
+    colors: ['#007a7a', '#c3c3c3', '#000080'], bar: { bg: '#000080', fg: '#ffffff', accent: '#ffd96a' },
+    load: () => import('./retro/index.jsx'),
+  },
 ];
