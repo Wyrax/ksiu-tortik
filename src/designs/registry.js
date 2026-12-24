@@ -21,4 +21,9 @@ export const designs = [
     colors: ['#cdeee0', '#0c5a4b', '#c81e5a'], bar: { bg: '#0c5a4b', fg: '#ffffff', accent: '#ff9dc0' },
     load: () => import('./embroidery/index.jsx'),
   },
+  {
+    id: 'glaze', name: { uk: 'Глазур', en: 'Glaze', sq: 'Glazurë' },
+    colors: ['#5a28dd', '#cdbaff', '#a9f5d8'], bar: { bg: '#2a0f66', fg: '#ffffff', accent: '#a9f5d8' },
+    load: () => import('./glaze/index.jsx'),
+  },
 ];
