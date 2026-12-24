@@ -20,3 +20,15 @@ export function NothingFound({ f, className, button }) {
   if (f.list.length) return null;
   return <div className={className}><p>{t('fillings.none')}</p><button type="button" className={button} onClick={f.reset}>{t('fillings.reset')}</button></div>;
 }
+
+/** Версія, а під нею шрифти макета: де стоїть, назва й зразок самим шрифтом. Список потрібен, доки обирають дизайн. */
+export function VersionNote({ as: Tag = 'p', className }) {
+  const { t, fonts } = useApp();
+  const where = (roles) => { const s = roles.map((r) => t(`font.${r}`)).join(', '); return s[0].toUpperCase() + s.slice(1); };
+  return (
+    <>
+      <Tag className={className}>{t('footer.version', { v: __VERSION__ })}</Tag>
+      <Tag className="font-note">{Object.entries(fonts).map(([name, roles]) => <span key={name}>{where(roles)}: <b>{name}</b> <i aria-hidden="true" style={{ fontFamily: `'${name} Variable', '${name}'`, fontWeight: roles[0] === 'head' ? 800 : 400 }}>{t('font.sample')}</i></span>)}</Tag>
+    </>
+  );
+}

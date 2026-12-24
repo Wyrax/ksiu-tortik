@@ -8,7 +8,7 @@ import { useCalm, useFillings, useNarrow } from '../../core/hooks.js';
 import { OrderSteps, OrderSummary } from '../../core/OrderBuilder.jsx';
 import { contactLinks, contacts, menuData } from '../../core/parts.js';
 import { Photo } from '../../core/Photo.jsx';
-import { Filter, NothingFound } from '../../core/ui.jsx';
+import { Filter, NothingFound, VersionNote } from '../../core/ui.jsx';
 import { H, W, linePath, lines, route, stations } from './network.js';
 import './style.css';
 
@@ -157,7 +157,7 @@ export default function Metro() {
       </main>
       <footer className="mt-sec mt-end" id="contacts"><h2>{x(copy.end)}</h2>
         <ul>{contactLinks().map((c) => <li key={c.name}><a href={c.href} target="_blank" rel="noreferrer"><i aria-hidden="true" /><b>{c.name}</b><span>{c.label}</span></a></li>)}</ul>
-        <div className="mt-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><p>{t('footer.version', { v: __VERSION__ })}</p></div></footer>
+        <div className="mt-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><VersionNote /></div></footer>
     </div>
   );
 }

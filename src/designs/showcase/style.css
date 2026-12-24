@@ -117,7 +117,7 @@
   & .sc-door .sc-awning { margin: 0; }
   & .sc-door-row { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding: 70px var(--pad) 90px; } & .sc-door h2 { color: #ffe9b8; margin-bottom: 18px; } & .sc-door p + p { margin-top: 10px; }
   & .sc-door li { background: #fffdf6; color: var(--deep); border-radius: 8px; } & .sc-door li + li { margin-top: 12px; } & .sc-door a { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 20px; padding: 14px 20px; color: inherit; text-decoration: none; font: 400 clamp(22px, 2.4vw, 32px)/1.2 'Kurale'; } & .sc-door a span { font: 600 15px 'Manrope Variable'; } & .sc-door a:hover { color: #a81430; }
-  & .sc-floor { height: 120px; display: grid; place-items: center; background: conic-gradient(#0a3f37 25%, #f4fffa 0 50%, #0a3f37 0 75%, #f4fffa 0) 50% 0 / 80px 80px; } & .sc-floor p { background: var(--deep); padding: 6px 16px; border-radius: 6px; font-size: 14px; }
+  & .sc-floor { min-height: 160px; padding: 30px var(--pad, 16px); display: grid; place-items: center; place-content: center; gap: 8px; background: conic-gradient(#0a3f37 25%, #f4fffa 0 50%, #0a3f37 0 75%, #f4fffa 0) 50% 0 / 80px 80px; } & .sc-floor p { background: var(--deep); padding: 6px 16px; border-radius: 6px; font-size: 14px; }
 
   @media (max-width: 1000px) {
     & .sc-board-rest { grid-template-columns: 1fr 1fr; } & .sc-jars ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 50px 20px; } & .sc-till-row, & .sc-door-row { grid-template-columns: minmax(0, 1fr); } & .sc-receipt { position: static; }

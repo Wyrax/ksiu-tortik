@@ -4,6 +4,7 @@ import '@fontsource/yeseva-one/latin-ext-400.css';
 import '@fontsource-variable/commissioner/wght.css';
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../core/AppContext.jsx';
+import { VersionNote } from '../../core/ui.jsx';
 import { Art, artFor } from '../../core/Art.jsx';
 import { business, cakeFillings, decorStyles, tagOrder } from '../../core/catalog.js';
 import { useFillings } from '../../core/hooks.js';
@@ -151,7 +152,7 @@ export default function VelvetNight() {
         <ul>{contactLinks().map((c) => <li key={c.name}><a href={c.href} target="_blank" rel="noreferrer"><span>{c.name}</span>{c.label}</a></li>)}</ul>
         <p>{x(business.about)}</p>
         <p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p>
-        <p>{t('footer.version', { v: __VERSION__ })}</p>
+        <VersionNote />
         <div className="vn-floor" aria-hidden="true">{Array.from({ length: 13 }, (_, i) => <i key={i} />)}</div>
       </footer>
     </div>

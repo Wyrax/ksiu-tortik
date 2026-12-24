@@ -52,7 +52,7 @@
   }
 
   // Дизайн і мова: що обрали в одному вікні, те саме відкриваємо в іншому.
-  let shown = location.search || '?design=blueberry&lang=uk';
+  let shown = location.search || '?design=showcase&lang=uk';
   for (const f of frames) f.src = `/${shown}`;
   const search = (f) => { try { return f.contentWindow.location.search; } catch { return ''; } };
   const ready = (f) => f.contentDocument?.querySelector('#design h1');

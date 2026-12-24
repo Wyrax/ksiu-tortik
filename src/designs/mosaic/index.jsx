@@ -10,7 +10,7 @@ import { useFillings } from '../../core/hooks.js';
 import { OrderSteps, OrderSummary } from '../../core/OrderBuilder.jsx';
 import { contactLinks, contacts, menuData } from '../../core/parts.js';
 import { Photo } from '../../core/Photo.jsx';
-import { Filter, NothingFound } from '../../core/ui.jsx';
+import { Filter, NothingFound, VersionNote } from '../../core/ui.jsx';
 import { HeroMosaic, Tile } from './Mosaic.jsx';
 import './style.css';
 
@@ -63,7 +63,7 @@ export default function Mosaic() {
         <section className="mz-sec mz-forum" id="order"><div className="mz-head"><h2>{x(copy.order)}</h2><p>{x(copy.orderLead)}</p></div><div className="mz-stele"><OrderSteps art={artFor} /><OrderSummary /></div><p className="mz-weight">{x(business.weightNote)}</p></section>
       </main>
       <footer className="mz-sec mz-end" id="contacts"><h2>{x(copy.end)}</h2><ul>{contactLinks().map((c) => <li key={c.name}><a href={c.href} target="_blank" rel="noreferrer"><b>{c.name}</b><span>{c.label}</span></a></li>)}</ul>
-        <div className="mz-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><p>{t('footer.version', { v: __VERSION__ })}</p></div></footer>
+        <div className="mz-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><VersionNote /></div></footer>
     </div>
   );
 }

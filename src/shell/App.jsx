@@ -71,7 +71,7 @@ export default function App() {
 
   const Page = pages[design];
   return (
-    <AppProvider lang={lang}>
+    <AppProvider lang={lang} fonts={active.fonts}>
       <header className={`shell${open ? '' : ' is-closed'}`} style={{ '--bar-bg': active.bar.bg, '--bar-fg': active.bar.fg, '--bar-accent': active.bar.accent }}>
         <button type="button" className="shell-toggle" aria-expanded={open} aria-controls="design-tabs" onClick={() => setOpen(!open)}
           title={t(open ? 'shell.hide' : 'shell.show')} aria-label={t(open ? 'shell.hide' : 'shell.show')}>

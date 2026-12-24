@@ -4,6 +4,7 @@ import '@fontsource/dela-gothic-one/latin-ext-400.css';
 import '@fontsource-variable/onest/wght.css';
 import { useRef, useState } from 'react';
 import { useApp } from '../../core/AppContext.jsx';
+import { VersionNote } from '../../core/ui.jsx';
 import { Art, artFor } from '../../core/Art.jsx';
 import { cakeFillings, categories, decorStyles, business, priceFrom, sizePrice, tagOrder, unitPrice } from '../../core/catalog.js';
 import { useFillings, useScrollProgress } from '../../core/hooks.js';
@@ -203,7 +204,7 @@ function Base() {
         <li><a href={instagramLink()} target="_blank" rel="noreferrer"><span>Instagram</span>@{contacts.instagram}</a></li>
       </ul>
       <p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p>
-      <p className="bb-version">{t('footer.version', { v: __VERSION__ })}</p>
+      <VersionNote className="bb-version" />
     </footer>
   );
 }

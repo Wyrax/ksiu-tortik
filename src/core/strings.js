@@ -34,6 +34,7 @@ export const strings = {
     'summary.copyFailed': 'Не вдалося скопіювати. Виділіть текст нижче вручну.', 'summary.ready': 'Відкриється чат з Оксаною, текст уже буде готовий.', 'summary.reset': 'Почати спочатку',
     'contacts.title': 'Контакти', 'contacts.city': 'Місто: {city}', 'contacts.pickup': 'Самовивіз або доставка по місту. Точну адресу надішлемо в чаті.',
     'footer.version': 'Версія {v}',
+    'font.sample': 'Тортик', 'font.head': 'заголовки', 'font.text': 'текст', 'font.names': 'назви начинок', 'font.buttons': 'кнопки', 'font.prices': 'ціни', 'font.notes': 'написи від руки', 'font.board': 'табло', 'font.receipt': 'чек замовлення',
     'msg.hello': 'Вітаю! Хочу замовити в «Ксютортик»:', 'msg.lang': '',
   },
   en: {
@@ -64,6 +65,7 @@ export const strings = {
     'summary.copyFailed': 'Copying failed. Select the text below by hand.', 'summary.ready': 'A chat with Oksana will open with the text ready.', 'summary.reset': 'Start over',
     'contacts.title': 'Contacts', 'contacts.city': 'City: {city}', 'contacts.pickup': 'Pickup or delivery within the city. We’ll send the exact address in the chat.',
     'footer.version': 'Version {v}',
+    'font.sample': 'Cake', 'font.head': 'headings', 'font.text': 'text', 'font.names': 'filling names', 'font.buttons': 'buttons', 'font.prices': 'prices', 'font.notes': 'handwritten notes', 'font.board': 'display board', 'font.receipt': 'order receipt',
     'msg.hello': 'Hello! I’d like to order from Ksiutortik:', 'msg.lang': 'Мова клієнта: англійська',
   },
   sq: {
@@ -94,6 +96,7 @@ export const strings = {
     'summary.copyFailed': 'Kopjimi dështoi. Zgjidhni tekstin më poshtë me dorë.', 'summary.ready': 'Do të hapet biseda me Oksanën me tekstin gati.', 'summary.reset': 'Fillo nga e para',
     'contacts.title': 'Kontakte', 'contacts.city': 'Qyteti: {city}', 'contacts.pickup': 'Marrje vetë ose dërgesë brenda qytetit. Adresën e saktë e dërgojmë në bisedë.',
     'footer.version': 'Versioni {v}',
+    'font.sample': 'Tortë', 'font.head': 'titujt', 'font.text': 'teksti', 'font.names': 'emrat e mbushjeve', 'font.buttons': 'butonat', 'font.prices': 'çmimet', 'font.notes': 'shënimet me dorë', 'font.board': 'tabela', 'font.receipt': 'fatura e porosisë',
     'msg.hello': 'Përshëndetje! Dua të porosis te Ksiutortik:', 'msg.lang': 'Мова клієнта: албанська',
   },
 };

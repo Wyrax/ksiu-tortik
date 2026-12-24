@@ -3,6 +3,7 @@ import '@fontsource-variable/literata/index.css';
 import '@fontsource-variable/literata/wght-italic.css';
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../core/AppContext.jsx';
+import { VersionNote } from '../../core/ui.jsx';
 import { Art, artFor } from '../../core/Art.jsx';
 import { business, cakeFillings, decorStyles, photoSrc, tagOrder } from '../../core/catalog.js';
 import { useFillings } from '../../core/hooks.js';
@@ -133,7 +134,7 @@ export default function Durres() {
         <footer className="dr-sec dr-end" id="contacts">
           <h2>{x(copy.end)}</h2><p className="dr-lead">{x(copy.endLead)}</p>
           <ul>{contactLinks().map((c) => <li key={c.name}><a href={c.href} target="_blank" rel="noreferrer"><span>{c.name}</span>{c.label}</a></li>)}</ul>
-          <div className="dr-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><p>{t('footer.version', { v: __VERSION__ })}</p></div>
+          <div className="dr-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><VersionNote /></div>
         </footer>
       </div>
     </div>

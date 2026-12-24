@@ -4,6 +4,7 @@ import '@fontsource/montserrat-alternates/latin-ext-800.css';
 import '@fontsource-variable/geologica/wght.css';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useApp } from '../../core/AppContext.jsx';
+import { VersionNote } from '../../core/ui.jsx';
 import { Art, artFor } from '../../core/Art.jsx';
 import { business, cakeFillings, decorStyles, tagOrder } from '../../core/catalog.js';
 import { useFillings, useNarrow } from '../../core/hooks.js';
@@ -151,7 +152,7 @@ export default function ToyCake() {
       <footer className="ty-end" id="contacts">
         <h2>{x(copy.end)}</h2>
         <ul>{contactLinks().map((c) => <li key={c.name}><a href={c.href} target="_blank" rel="noreferrer"><span>{c.name}</span>{c.label}</a></li>)}</ul>
-        <p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><p>{t('footer.version', { v: __VERSION__ })}</p>
+        <p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><VersionNote />
       </footer>
     </div>
   );

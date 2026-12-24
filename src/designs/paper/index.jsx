@@ -2,6 +2,7 @@ import '@fontsource-variable/shantell-sans/full.css';
 import '@fontsource-variable/commissioner/index.css';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../../core/AppContext.jsx';
+import { VersionNote } from '../../core/ui.jsx';
 import { Art, artFor } from '../../core/Art.jsx';
 import { business, decorStyles, tagOrder } from '../../core/catalog.js';
 import { useCalm, useFillings, useNarrow } from '../../core/hooks.js';
@@ -133,7 +134,7 @@ export default function Paper() {
         <Algae seed={61} color="#ffb000" className="pc-end-a" fingers={6} /><Algae seed={66} color="#1f3fd6" className="pc-end-b" fingers={5} /><Algae seed={72} color="#ff9ec4" className="pc-end-c" fingers={4} />
         <CutText seed={48} colors={['#ffffff', '#ffb000', '#ff9ec4']}>{x(copy.end)}</CutText>
         <ul>{contactLinks().map((c, i) => <li key={c.name} style={{ '--cut': snip(i * 5 + 90, 8) }}><a href={c.href} target="_blank" rel="noreferrer"><span>{c.name}</span>{c.label}</a></li>)}</ul>
-        <div className="pc-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><p>{t('footer.version', { v: __VERSION__ })}</p></div>
+        <div className="pc-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><VersionNote /></div>
       </footer>
     </div>
   );

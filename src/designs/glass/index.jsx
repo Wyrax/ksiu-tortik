@@ -10,7 +10,7 @@ import { useFillings } from '../../core/hooks.js';
 import { OrderSteps, OrderSummary } from '../../core/OrderBuilder.jsx';
 import { contactLinks, contacts, menuData } from '../../core/parts.js';
 import { Photo } from '../../core/Photo.jsx';
-import { Filter, NothingFound } from '../../core/ui.jsx';
+import { Filter, NothingFound, VersionNote } from '../../core/ui.jsx';
 import { HUES, HeroWindow, Lancet, Quatrefoil, Rose } from './Windows.jsx';
 import './style.css';
 
@@ -66,7 +66,7 @@ export default function Glass() {
         <section className="sg-sec sg-order" id="order"><h2>{x(copy.order)}</h2><p className="sg-lead">{x(copy.orderLead)}</p><div className="sg-panel"><OrderSteps art={artFor} /><OrderSummary /></div><p>{x(business.weightNote)}</p></section>
       </main>
       <footer className="sg-sec sg-end" id="contacts"><h2>{x(copy.end)}</h2><ul>{contactLinks().map((c) => <li key={c.name}><a href={c.href} target="_blank" rel="noreferrer"><b>{c.name}</b><span>{c.label}</span></a></li>)}</ul>
-        <div className="sg-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><p>{t('footer.version', { v: __VERSION__ })}</p></div></footer>
+        <div className="sg-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><VersionNote /></div></footer>
     </div>
   );
 }

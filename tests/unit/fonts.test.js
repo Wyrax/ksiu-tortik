@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import * as fontkit from 'fontkit';
 import { expect, test } from 'vitest';
+import { designs } from '../../src/designs/registry.js';
 
 const LETTERS = 'АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯабвгґдеєжзиіїйклмнопрстуфхцчшщьюя' +
   'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzËÇëç0123456789.,:;!?«»“”’()+@~–/&-';
@@ -25,6 +26,9 @@ for (const design of readdirSync('src/designs', { withFileTypes: true }).filter(
       }
     }
     expect(Object.keys(families).length).toBeGreaterThan(1);
+    // Список шрифтів під версією має збігатися з тими, що макет справді підключає. Courier New уже є в системі.
+    const connected = new Set(Object.keys(families).map((k) => k.replace(/( Variable)? [\d ]+ \w+$/, '')));
+    expect(Object.keys(designs.find((d) => d.id === design).fonts).filter((f) => f !== 'Courier New').sort()).toEqual([...connected].sort());
     const cache = {};
     for (const [name, faces] of Object.entries(families)) {
       const missing = [...LETTERS].filter((ch) => !faces.some(({ file, range }) =>

@@ -15,7 +15,7 @@ import { OrderSteps, OrderSummary } from '../../core/OrderBuilder.jsx';
 import { isOptional, isStepDone, pickedFilling, stepsFor } from '../../core/order.js';
 import { contactLinks, contacts, menuData } from '../../core/parts.js';
 import { Photo } from '../../core/Photo.jsx';
-import { Filter, NothingFound } from '../../core/ui.jsx';
+import { Filter, NothingFound, VersionNote } from '../../core/ui.jsx';
 import { House, P, Town, dusk } from './Town.jsx';
 import { STREETS, heroItems, heroRoads, homes, mapItems, mapRoads, mapView, streets } from './plan.js';
 import './style.css';
@@ -88,7 +88,7 @@ export default function City() {
         <section className="ct-sec ct-order" id="order"><h2>{x(copy.order)}</h2><p className="ct-lead">{x(copy.orderLead)}</p><div className="ct-panel"><OrderSteps art={artFor} /><div className="ct-build"><Site /><OrderSummary /></div></div><p>{x(business.weightNote)}</p></section>
       </main>
       <footer className="ct-sec ct-end" id="contacts"><h2>{x(copy.end)}</h2><ul>{contactLinks().map((c) => <li key={c.name}><a href={c.href} target="_blank" rel="noreferrer"><span><b>{c.name}</b>{c.label}</span><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 54V10M12 27 30 9 48 27" fill="none" stroke="currentColor" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" /></svg></a></li>)}</ul>
-        <div className="ct-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><p>{t('footer.version', { v: __VERSION__ })}</p></div></footer>
+        <div className="ct-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><VersionNote /></div></footer>
     </div>
   );
 }

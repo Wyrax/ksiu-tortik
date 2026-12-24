@@ -8,7 +8,7 @@ import { useFillings } from '../../core/hooks.js';
 import { OrderSteps, OrderSummary } from '../../core/OrderBuilder.jsx';
 import { contactLinks, contacts, menuData } from '../../core/parts.js';
 import { Photo } from '../../core/Photo.jsx';
-import { Filter, NothingFound } from '../../core/ui.jsx';
+import { Filter, NothingFound, VersionNote } from '../../core/ui.jsx';
 import { Arm, BigRecord, CakeLabel, Cover, Grooves } from './Records.jsx';
 import { playTune } from './tune.js';
 import './style.css';
@@ -68,7 +68,7 @@ export default function Vinyl() {
         <section className="vy-sec vy-studio" id="order"><div className="vy-head"><h2>{x(copy.order)}</h2><p>{x(copy.orderLead)}</p></div><div className="vy-panel"><OrderSteps art={artFor} /><div className="vy-mine"><i className="vy-peek" aria-hidden="true" /><OrderSummary /></div></div><p className="vy-weight">{x(business.weightNote)}</p></section>
       </main>
       <footer className="vy-sec vy-end" id="contacts"><h2>{x(copy.end)}</h2><ul>{contactLinks().map((c) => <li key={c.name}><a href={c.href} target="_blank" rel="noreferrer"><svg viewBox="-500 -500 1000 1000" aria-hidden="true"><Grooves /></svg><span><b>{c.name}</b>{c.label}</span></a></li>)}</ul>
-        <div className="vy-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><p>{t('footer.version', { v: __VERSION__ })}</p></div></footer>
+        <div className="vy-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><VersionNote /></div></footer>
     </div>
   );
 }

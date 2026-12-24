@@ -10,7 +10,7 @@ import { OrderSteps, OrderSummary } from '../../core/OrderBuilder.jsx';
 import { isComplete, isOptional, isStepDone, stepsFor } from '../../core/order.js';
 import { contactLinks, contacts, menuData } from '../../core/parts.js';
 import { Photo } from '../../core/Photo.jsx';
-import { Filter, NothingFound } from '../../core/ui.jsx';
+import { Filter, NothingFound, VersionNote } from '../../core/ui.jsx';
 import { CakeIn, CakeOut, Pulse, Scribble, Stamp } from './Films.jsx';
 import './style.css';
 
@@ -88,7 +88,7 @@ export default function Xray() {
         <Prescription />
       </main>
       <footer className="xr-sec xr-end" id="contacts"><h2>{x(copy.end)}</h2><ul>{contactLinks().map((c) => <li key={c.name}><a href={c.href} target="_blank" rel="noreferrer"><b>{c.name}</b><span>{c.label}</span></a></li>)}</ul>
-        <div className="xr-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><p>{t('footer.version', { v: __VERSION__ })}</p></div></footer>
+        <div className="xr-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><VersionNote /></div></footer>
     </div>
   );
 }

@@ -9,7 +9,7 @@ import { useFillings } from '../../core/hooks.js';
 import { OrderSteps, OrderSummary } from '../../core/OrderBuilder.jsx';
 import { contactLinks, contacts, menuData } from '../../core/parts.js';
 import { Photo } from '../../core/Photo.jsx';
-import { Filter, NothingFound } from '../../core/ui.jsx';
+import { Filter, NothingFound, VersionNote } from '../../core/ui.jsx';
 import { Paint } from './Paint.jsx';
 import { Cherry, Sapper } from './Sapper.jsx';
 import { Win } from './Window.jsx';
@@ -119,7 +119,7 @@ export default function Retro() {
       </main>
       <footer className="os-sec" id="contacts">
         <Win title={x(copy.net)} heading="h2" className="os-net"><p>{x(copy.netLead)}</p><ul>{contactLinks().map((c) => <li key={c.name}><a className="os-btn" href={c.href} target="_blank" rel="noreferrer"><b>{c.name}</b><span>{c.label}</span></a></li>)}</ul><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p></Win>
-        <div className="os-bye"><p>{x(copy.bye)}</p><small>{t('footer.version', { v: __VERSION__ })}</small></div>
+        <div className="os-bye"><p>{x(copy.bye)}</p><VersionNote as="small" /></div>
       </footer>
       <Taskbar />
     </div>

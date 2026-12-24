@@ -10,6 +10,7 @@ import '@fontsource/alegreya-sans/latin-800.css';
 import '@fontsource/alegreya-sans/latin-ext-800.css';
 import { useRef, useState } from 'react';
 import { useApp } from '../../core/AppContext.jsx';
+import { VersionNote } from '../../core/ui.jsx';
 import { artFor } from '../../core/Art.jsx';
 import { business, decorStyles, tagOrder } from '../../core/catalog.js';
 import { useFillings, useNarrow } from '../../core/hooks.js';
@@ -146,7 +147,7 @@ export default function MintEmbroidery() {
         <div className="em-sec">
           <h2>{t('contacts.title')}</h2>
           <ul>{contactLinks().map((c) => <li key={c.name}><a href={c.href} target="_blank" rel="noreferrer"><span>{c.name}</span>{c.label}</a></li>)}</ul>
-          <p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><p>{t('footer.version', { v: __VERSION__ })}</p>
+          <p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><VersionNote />
         </div>
         <Band motif="rose" /><div className="em-fringe" aria-hidden="true" />
       </footer>

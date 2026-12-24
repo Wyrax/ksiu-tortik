@@ -9,6 +9,7 @@ import '@fontsource/balsamiq-sans/latin-700.css';
 import '@fontsource/balsamiq-sans/latin-ext-700.css';
 import { useState } from 'react';
 import { useApp } from '../../core/AppContext.jsx';
+import { VersionNote } from '../../core/ui.jsx';
 import { Art, artFor } from '../../core/Art.jsx';
 import { business, decorStyles, tagOrder } from '../../core/catalog.js';
 import { useFillings } from '../../core/hooks.js';
@@ -134,7 +135,7 @@ export default function PopArt() {
         <div className="pp-rays" aria-hidden="true" />
         <h2><Bubble tail="center">{x(copy.end)}</Bubble></h2>
         <ul>{contactLinks().map((c) => <li key={c.name}><a href={c.href} target="_blank" rel="noreferrer"><span>{c.name}</span>{c.label}</a></li>)}</ul>
-        <div className="pp-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><p>{t('footer.version', { v: __VERSION__ })}</p></div>
+        <div className="pp-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><VersionNote /></div>
       </footer>
     </div>
   );

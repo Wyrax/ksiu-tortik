@@ -9,7 +9,7 @@ import { OrderSteps, OrderSummary } from '../../core/OrderBuilder.jsx';
 import { isComplete, isOptional, isStepDone, pickedFilling, stepsFor } from '../../core/order.js';
 import { contactLinks, contacts, menuData } from '../../core/parts.js';
 import { Photo } from '../../core/Photo.jsx';
-import { Filter, NothingFound } from '../../core/ui.jsx';
+import { Filter, NothingFound, VersionNote } from '../../core/ui.jsx';
 import { Flower, Fruit, KIND, Leaf, Mole, Petals, Stem, Sun, Tuft, Worm } from './Plants.jsx';
 import './style.css';
 
@@ -87,7 +87,7 @@ export default function Garden() {
         <section className="gr-sec gr-order" id="order"><div className="gr-headline"><h2>{x(copy.order)}</h2><p>{x(copy.orderLead)}</p></div><div className="gr-plot"><OrderSteps art={artFor} /><div className="gr-pot"><Growing /><OrderSummary /></div></div><p className="gr-weight">{x(business.weightNote)}</p></section>
       </main>
       <footer className="gr-end" id="contacts"><Mole /><h2>{x(copy.end)}</h2><ul>{contactLinks().map((c, i) => <li key={c.name}><a href={c.href} target="_blank" rel="noreferrer" style={{ '--c': ROOT[[0, 2, 1][i]] }}><Tuft kind={i} /><b>{c.name}</b><span>{c.label}</span></a></li>)}</ul>
-        <div className="gr-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><p>{t('footer.version', { v: __VERSION__ })}</p></div></footer>
+        <div className="gr-end-text"><p>{x(business.about)}</p><p>{t('contacts.city', { city: x(contacts.city) })}. {t('contacts.pickup')}</p><VersionNote /></div></footer>
     </div>
   );
 }

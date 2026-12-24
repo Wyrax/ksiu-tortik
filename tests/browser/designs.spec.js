@@ -43,7 +43,20 @@ const cutHeadings = (page) => page.evaluate(() => {
   return out;
 });
 
-for (const { id } of designs) {
+// Перші шрифти в усіх видимих написах макета.
+const usedFonts = (page) => page.evaluate(() => {
+  const used = new Set(); const walk = document.createTreeWalker(document.querySelector('#design'), NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) { const el = walk.currentNode.parentElement; if (walk.currentNode.data.trim() && !el.closest('.vh,.font-note,style,title')) used.add(getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '').replace(/ Variable$/, '')); }
+  return [...used].sort();
+});
+
+for (const { id, fonts } of designs) {
+  test(`${id}: під версією названо саме ті шрифти, що на сторінці`, async ({ page }) => {
+    await open(page, id);
+    expect(await usedFonts(page)).toEqual(Object.keys(fonts).sort());
+    await expect(page.locator('#design .font-note b')).toHaveText(Object.keys(fonts));
+  });
+
   test(`${id}: кнопку замовлення видно без прокручування`, async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 680 });
     await open(page, id);
