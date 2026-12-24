@@ -24,10 +24,10 @@
 
   /* ── Верх торта ── */
   & .bb-hero { position: relative; min-height: calc(100svh - 46px); display: flex; flex-direction: column; justify-content: flex-end; background: radial-gradient(90% 80% at 72% 8%, #4b2ba6 0, #221050 62%); overflow: clip; }
-  & .bb-brand { font-size: min(17.4vw, 37svh); line-height: 0.88; letter-spacing: -0.045em; color: var(--mousse); padding: 3vh 0 0 calc(var(--pad) * 0.8); white-space: nowrap; margin-bottom: -0.03em; position: relative; }
+  & .bb-brand { font-size: min(17.4vw, 32svh); line-height: 0.88; letter-spacing: -0.045em; color: var(--mousse); padding: 3vh 0 0 calc(var(--pad) * 0.8); white-space: nowrap; margin-bottom: -0.03em; position: relative; }
   & .bb-brand span { display: block; }
   & .bb-moon { position: absolute; right: 9vw; top: 90px; filter: drop-shadow(0 30px 40px rgb(10 2 40 / 0.6)); animation: bb-drop 1.1s cubic-bezier(0.3, 1.3, 0.5, 1) backwards; }
-  & .bb-cream { position: relative; background: var(--cream); padding: clamp(96px, 10.5vw, 160px) var(--pad) 80px; }
+  & .bb-cream { position: relative; background: var(--cream); padding: clamp(96px, min(10.5vw, 18svh), 160px) var(--pad) clamp(40px, 8svh, 80px); }
   & .bb-cream > .bb-edge { height: clamp(26px, 4.6vw, 72px); }
   & .bb-hero-row { display: flex; flex-wrap: wrap; gap: 28px 60px; align-items: end; justify-content: space-between; }
   & .bb-lead { font-size: clamp(21px, 2.5vw, 36px); line-height: 1.22; font-weight: 600; max-width: 21em; text-wrap: pretty; }

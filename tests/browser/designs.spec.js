@@ -44,6 +44,12 @@ const cutHeadings = (page) => page.evaluate(() => {
 });
 
 for (const { id } of designs) {
+  test(`${id}: кнопку замовлення видно без прокручування`, async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 680 });
+    await open(page, id);
+    await expect(page.locator('#design a[href="#order"]').first()).toBeInViewport({ ratio: 0.95 }); // у «Паперових вирізках» краї кнопки зрізані
+  });
+
   test(`${id}: заголовки влазять трьома мовами`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' }); // без анімацій, щоб міряти кінцевий вигляд
     const cut = [];

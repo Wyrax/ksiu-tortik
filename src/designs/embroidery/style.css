@@ -20,8 +20,8 @@
 
   /* ── Перший екран ── */
   & .em-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 40vw); column-gap: 5vw; padding: 34px var(--pad) 64px; align-items: center; }
-  & .em-hero h1 { grid-column: 1 / -1; }
-  & .em-hero-text { display: grid; gap: 26px; } & .em-hero-text p { font-size: clamp(23px, 2.3vw, 33px); line-height: 1.24; text-wrap: pretty; max-width: 19em; } & .em-hero-text > div { display: flex; flex-wrap: wrap; gap: 12px; }
+  & .em-hero h1 { grid-column: 1 / -1; } @media (min-width: 1001px) { & .em-hero { padding-top: min(34px, 2.6svh); } & .em-hero h1 { max-width: 172svh; } & .em-hero .em-hero-text p { font-size: min(2.3vw, 3.9svh, 33px); } }
+  & .em-hero-text { display: grid; gap: 26px; align-self: start; padding-top: clamp(0px, 5svh - 18px, 50px); } & .em-hero-text p { font-size: clamp(23px, 2.3vw, 33px); line-height: 1.24; text-wrap: pretty; max-width: 19em; } & .em-hero-text > div { display: flex; flex-wrap: wrap; gap: 12px; }
   & .em-hoop { position: relative; aspect-ratio: 1; border-radius: 50%; padding: 5%; background: conic-gradient(from 20deg, #c98d4d, #f0c689, #b57738, #e7b673, #c08142, #f3cd93, #b87a3b, #c98d4d); box-shadow: 0 22px 30px -12px rgb(8 61 51 / 0.5), inset 0 0 0 2px rgb(90 50 16 / 0.35); }
   & .em-hoop > div { height: 100%; border-radius: 50%; display: grid; place-items: center; background: var(--weave), var(--linen-2); box-shadow: inset 0 6px 16px rgb(8 61 51 / 0.38), 0 0 0 2px rgb(90 50 16 / 0.35); overflow: hidden; }
   & .em-hoop canvas { width: 82%; }
