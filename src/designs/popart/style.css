@@ -1,0 +1,106 @@
+.pp {
+  --yellow: #ffe600; --red: #e4002b; --cyan: #00b3f0; --navy: #10106e; --ink: #000; --paper: #fffef4;
+  --a-sponge: #ffe600; --a-cream: #ffffff; --a-jam: #e4002b; --a-choco: #7a2a12; --a-berry: #e4002b; --a-leaf: #00a650; --a-box: #00b3f0; --a-honey: #ff9d00; --a-shine: #fff; --a-line: #000; --a-lw: 5;
+  --dots: radial-gradient(circle, currentColor 32%, transparent 34%);
+  --pad: clamp(12px, 2.6vw, 44px); --gut: clamp(9px, 1vw, 15px); --b: clamp(4px, 0.42vw, 6px);
+  font: 400 18px/1.42 'Balsamiq Sans', system-ui, sans-serif; color: var(--ink); background: var(--paper);
+
+  & h1, & h2, & h3 { font-family: 'Rubik Mono One', sans-serif; font-weight: 400; margin: 0; text-wrap: balance; }
+  & h2 { font-size: clamp(27px, 5vw, 78px); line-height: 1.02; letter-spacing: -0.04em; } & h3 { font-size: 18px; line-height: 1.16; letter-spacing: -0.03em; }
+  & p { margin: 0; } & ul { list-style: none; margin: 0; padding: 0; } & button { font: inherit; color: inherit; }
+  & :focus-visible { outline: 4px solid var(--navy); outline-offset: 3px; }
+  & .pp-btn { display: inline-block; border: var(--b) solid #000; background: var(--red); color: #fff; padding: 11px 20px; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; box-shadow: 5px 5px 0 #000; transition: translate 0.1s, box-shadow 0.1s; }
+  & .pp-btn:hover { translate: 3px 3px; box-shadow: 2px 2px 0 #000; } & .pp-btn--white { background: #fff; color: #000; }
+  & .pp-caption { display: inline-block; background: var(--yellow); border: 3px solid #000; padding: 4px 11px 5px; font-weight: 700; line-height: 1.2; color: #000; }
+
+  /* панель коміксу: чорна рамка з тим самим скосом, що й малюнок */
+  & .pp-panel { --p: polygon(0 0, 100% 0, 100% 100%, 0 100%); background: #000; clip-path: var(--p); padding: var(--b); } & .pp-panel > div { position: relative; height: 100%; clip-path: var(--p); background: #fff; }
+  & .pp-rays { position: absolute; inset: -60%; background: repeating-conic-gradient(from 0deg at 50% 50%, var(--cyan) 0 7.5deg, #6fd6fb 7.5deg 15deg); animation: pp-spin 90s linear infinite; }
+  & .pp-face { position: absolute; overflow: visible; } & .pp-pupil { transform: translate(var(--ex, 0), var(--ey, 0)); } & .pp-blink { animation: pp-blink 5.2s infinite; }
+  & .pp-boom { position: absolute; display: grid; place-items: center; width: 200px; rotate: -9deg; animation: pp-pulse 1.5s ease-in-out infinite alternate; } & .pp-boom > * { grid-area: 1 / 1; } & .pp-boom svg { width: 100%; overflow: visible; } & .pp-boom b { font: 400 25px/1 'Rubik Mono One'; letter-spacing: -0.05em; color: var(--yellow); -webkit-text-stroke: 5px #000; paint-order: stroke fill; z-index: 1; }
+  & .pp-boom--dark b, & .pp-boom--fx b { color: #fff; }
+  & .pp-bubble { position: relative; background: #fff; border: 4px solid #000; border-radius: 50% / 46%; padding: 20px 30px; text-align: center; font-weight: 700; line-height: 1.22; color: #000; } & .pp-bubble > svg { position: absolute; width: 46px; top: calc(100% - 2px); overflow: visible; } & .pp-bubble--left > svg { left: 22%; } & .pp-bubble--center > svg { left: 46%; } & .pp-bubble--side > svg { left: -34px; top: 56%; rotate: 62deg; }
+
+  /* ── Розворот ── */
+  & .pp-hero { --s: 5vw; display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); grid-template-rows: 1fr 1.08fr; gap: var(--gut); padding: var(--gut) var(--pad) 0; height: calc(100svh - 46px); min-height: 620px; max-height: 980px; }
+  & .pp-splash { grid-row: 1 / span 2; --p: polygon(0 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%); } & .pp-splash > div { overflow: hidden; }
+  & .pp-splash h1 { position: absolute; left: 4%; top: 6%; z-index: 2; font-size: min(10.9vw, 22svh, 186px); line-height: 0.9; letter-spacing: -0.09em; color: var(--yellow); rotate: -4deg; -webkit-text-stroke: 0.09em #000; paint-order: stroke fill; text-shadow: 0.02em 0.03em 0 #000, 0.04em 0.06em 0 var(--red), 0.06em 0.09em 0 var(--red), 0.08em 0.12em 0 var(--red), 0.1em 0.15em 0 #000, 0.115em 0.17em 0 #000; } & .pp-splash h1 span { display: block; } & .pp-splash h1 span + span { margin-left: 0.12em; }
+  & .pp-star { position: absolute; right: 13%; bottom: -5%; width: 47%; z-index: 3; animation: pp-bob 2.6s ease-in-out infinite alternate; transform-origin: 50% 100%; filter: drop-shadow(9px 9px 0 rgb(0 0 0 / 0.9)); } & .pp-star .art { width: 100%; display: block; }
+  & .pp-boom--hero { left: 4%; bottom: 7%; width: 34%; z-index: 2; } & .pp-boom--hero b { font-size: min(3.6vw, 56px); -webkit-text-stroke-width: 0.2em; }
+  & .pp-say { margin-left: calc(var(--s) * -1); --p: polygon(var(--s) 0, 100% 0, 100% 100%, calc(var(--s) * 0.52) 100%); } & .pp-say > div { background: var(--dots) 0 0 / 13px 13px, var(--yellow) !important; color: #ffc400; } & .pp-say > div { padding: 24px 28px 20px calc(var(--s) + 26px); display: flex; flex-direction: column; gap: 14px; align-items: flex-start; } & .pp-say p { color: #000; } & .pp-say p + p { font-size: clamp(20px, 2.35vw, 37px); line-height: 1.22; font-weight: 700; background: #fff; border: 3px solid #000; padding: 12px 16px; } & .pp-say .pp-caption { background: #fff; }
+  & .pp-cta { margin-left: calc(var(--s) * -1); --p: polygon(calc(var(--s) * 0.5) 0, 100% 0, 100% 100%, 0 100%); } & .pp-cta > div { background: var(--dots) 0 0 / 16px 16px, #ff4d69 !important; color: var(--red); display: flex; flex-direction: column; justify-content: space-between; gap: 34px; padding: 26px 28px 28px calc(var(--s) * 0.7 + 24px); } & .pp-cta .pp-bubble { color: #000; font-size: clamp(21px, 2vw, 31px); padding: clamp(18px, 3.4vh, 38px) 30px; } & .pp-cta-row { display: flex; flex-wrap: wrap; gap: 12px 16px; } & .pp-cta .pp-btn:first-child { background: #000; color: var(--yellow); box-shadow: 5px 5px 0 var(--yellow); } & .pp-cta .pp-btn--white { color: #000; }
+
+  /* ── Дійові особи ── */
+  & .pp-sec { position: relative; padding: clamp(46px, 6vw, 90px) var(--pad); }
+  & .pp-cast { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gut); margin-top: 28px; }
+  & .pp-cast > li { grid-column: span 3; } & .pp-cast > li > div { display: flex; flex-direction: column; padding: 20px; gap: 14px; } & .pp-cast .pp-bubble { font-size: 18.5px; padding: 16px 22px; align-self: center; margin-bottom: 26px; min-height: 86px; display: grid; place-items: center; }
+  & .pp-cast--cake { grid-column: 1 / -1 !important; } & .pp-cast--cake > div { display: grid !important; grid-template-columns: 0.75fr 1fr 1.1fr; align-items: center; gap: 24px !important; background: var(--dots) 0 0 / 15px 15px, #ff5a75 !important; color: var(--red); } & .pp-cast--cake .pp-bubble { color: #000; font-size: clamp(21px, 2vw, 30px); padding: 34px 28px; transform: translateY(-14px); } & .pp-cast--cake .pp-bubble > svg { left: 68%; scale: -1 1; }
+  & .pp-cast--bento > div { background: var(--dots) 0 0 / 12px 12px, var(--yellow) !important; color: #ffcb00; } & .pp-cast--cupcakes > div { background: linear-gradient(115deg, #fff 50%, #aee8fd 50.3%) !important; } & .pp-cast--mousse > div { background: var(--dots) 0 0 / 12px 12px, #7fdcff !important; color: #38c4f7; } & .pp-cast--set > div { background: repeating-conic-gradient(from 4deg at 50% 38%, #ffe600 0 9deg, #fff59a 9deg 18deg) !important; }
+  & .pp-actor { position: relative; width: min(100%, 260px); align-self: center; } & .pp-cast--cake .pp-actor { width: 100%; } & .pp-actor .art { width: 100%; display: block; } & .pp-cast > li:hover .pp-actor { animation: pp-shake 0.45s; }
+  & .pp-role { background: #fff; color: #000; border: 4px solid #000; padding: 16px 18px 20px; display: grid; gap: 9px; justify-items: start; align-content: start; flex: 1; } & .pp-role > ul { width: 100%; } & .pp-role li button { width: 100%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; border: 0; border-bottom: 3px dotted #000; background: none; padding: 7px 0; text-align: left; cursor: pointer; } & .pp-role li button:hover { background: var(--yellow); } & .pp-role b { color: #c40024; } & .pp-role .pp-btn { margin-top: auto; } & .pp-cast--cake h3 { font-size: 34px; }
+
+  /* ── Серії: растр оживає ── */
+  & .pp-fill { background: var(--yellow); border-block: var(--b) solid #000; } & .pp-lead { font-size: 21px; font-weight: 700; margin-top: 12px; }
+  & .pp-filter { display: flex; flex-wrap: wrap; gap: 9px; margin: 20px 0 26px; } & .pp-filter input { font: inherit; color: inherit; background: #fff; border: 4px solid #000; border-radius: 0; padding: 7px 13px; width: 230px; } & .pp-filter input::placeholder { color: #4a4a4a; }
+  & .pp-filter button { border: 4px solid #000; background: #fff; padding: 7px 14px; font-weight: 700; cursor: pointer; line-height: 1.2; } & .pp-filter button:hover { background: #c9f1ff; } & .pp-filter button[aria-pressed='true'] { background: #000; color: var(--yellow); }
+  & .pp-strip { display: flex; flex-wrap: wrap; gap: var(--gut); } & .pp-strip > li { --c1: #10106e; --c2: #ffffff; position: relative; flex: 3 1 calc(25% - var(--gut)); min-width: 0; height: 232px; } & .pp-ink-1 { --c1: #c40024 !important; --c2: #fff27a !important; } & .pp-ink-2 { --c1: #000000 !important; --c2: #7fdcff !important; } & .pp-ink-3 { --c1: #10106e !important; --c2: #ffb3c4 !important; }
+  & .pp-strip > li:nth-child(10n + 1), & .pp-strip > li:nth-child(10n + 9) { flex: 5 1 calc(41.6% - var(--gut)); } & .pp-strip > li:nth-child(10n + 3), & .pp-strip > li:nth-child(10n + 8) { flex: 4 1 calc(33.3% - var(--gut)); }
+  & .pp-strip button[data-filling] { position: absolute; inset: 0; width: 100%; padding: 0; border: var(--b) solid #000; background: #000; cursor: pointer; overflow: hidden; }
+  & .pp-print { position: absolute; inset: 0; isolation: isolate; background: #fff; } & .pp-print::before, & .pp-print::after { content: ''; position: absolute; inset: 0; z-index: 2; } & .pp-print::before { background: var(--c1); mix-blend-mode: lighten; } & .pp-print::after { background: var(--c2); mix-blend-mode: multiply; }
+  & .pp-dots { position: absolute; inset: 0; isolation: isolate; filter: contrast(8); background: #fff; overflow: hidden; } & .pp-dots img { filter: grayscale(1) contrast(0.54) brightness(1.56); } & .pp-dots::after { content: ''; position: absolute; inset: -60%; rotate: 24deg; background: radial-gradient(closest-side, #484848, #fff) 0 0 / 6px 6px; mix-blend-mode: multiply; }
+  & .pp-strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .pp-real { clip-path: circle(0 at 50% 50%); transition: clip-path 0.55s cubic-bezier(0.4, 0, 0.1, 1); } & .pp-strip button:hover .pp-real, & .pp-strip button:focus-visible .pp-real, & .pp-strip .is-open .pp-real { clip-path: circle(76% at 50% 50%); animation: none; }
+  & .pp-strip .pp-caption { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); font-size: 16.5px; text-align: left; background: #fff; }
+  & .pp-strip > li.is-open { flex: 1 1 100% !important; height: auto; min-height: 440px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); background: var(--dots) 0 0 / 15px 15px, #ff5a75; color: var(--red); border: var(--b) solid #000; animation: pp-pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); } & .pp-strip .is-open button[data-filling] { position: relative; inset: auto; height: 100%; min-height: 300px; border-width: 0 var(--b) 0 0; } & .pp-strip .is-open .pp-caption { font: 400 clamp(17px, 2.2vw, 32px)/1.1 'Rubik Mono One'; letter-spacing: -0.05em; padding: 9px 14px; background: var(--yellow); }
+  & .pp-story { position: relative; padding: 40px 34px 40px 50px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 26px; } & .pp-story .pp-bubble { color: #000; border-radius: 40px; font-weight: 400; font-size: 20px; line-height: 1.36; text-align: left; padding: 24px 28px; } & .pp-story .pp-boom { right: 6px; bottom: 6px; width: 150px; } & .pp-story .pp-boom b { font-size: 18px; }
+  & .pp-none { display: grid; gap: 14px; justify-items: start; }
+
+  /* ── Спецефекти ── */
+  & .pp-fx { background: linear-gradient(transparent 20%, #00b3f0) , #7fdcff; overflow: clip; } & .pp-boom--fx { right: 5vw; top: 34px; width: min(26vw, 280px); } & .pp-boom--fx b { font-size: min(3vw, 34px); }
+  & .pp-fx ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gut); margin-top: 34px; } & .pp-fx li { border: var(--b) solid #000; background: #fff; display: grid; grid-template-columns: 0.8fr 1fr; align-items: center; } & .pp-fx li .art { width: 100%; height: 100%; padding: 12px; background: var(--dots) 0 0 / 11px 11px, var(--yellow); color: #ffcb00; border-right: var(--b) solid #000; } & .pp-fx li:nth-child(even) .art { background: var(--dots) 0 0 / 11px 11px, #ff8097; color: #ff5a75; } & .pp-fx li > div { padding: 14px 16px; display: grid; gap: 6px; } & .pp-fx h3 { font-size: 16.5px; overflow-wrap: anywhere; } & .pp-fx p { font-size: 16.5px; line-height: 1.3; } & .pp-fx b { color: #c40024; }
+
+  /* ── Далі буде ── */
+  & .pp-next { border-top: var(--b) solid #000; } & .pp-next-row { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 34px; margin-top: 28px; align-items: start; }
+  & .ob { border: var(--b) solid #000; background: #fff; padding: clamp(18px, 2.4vw, 36px); box-shadow: 10px 10px 0 var(--cyan); }
+  & .ob-progress { gap: 5px; } & .ob-progress button { padding: 5px 9px; font-size: 15.5px; font-weight: 700; opacity: 1; border: 3px solid transparent; } & .ob-progress button:disabled { color: #5b5b5b; } & .ob-progress-n { display: none; } & .ob-progress .is-done button { border-color: #000; background: var(--yellow); } & .ob-progress .is-current button { background: var(--red); color: #fff; border-color: #000; }
+  & .ob-q { font-size: clamp(21px, 2.5vw, 36px); letter-spacing: -0.05em; margin-bottom: 18px; }
+  & .ob-opt { background: #fff; border: 4px solid #000; transition: translate 0.1s, box-shadow 0.1s; } & .ob-opt:hover { background: #d9f5ff; translate: -2px -2px; box-shadow: 5px 5px 0 #000; } & .ob-opt.is-on { background: var(--yellow); box-shadow: 5px 5px 0 var(--red); }
+  & .ob-opt-title { font-weight: 700; line-height: 1.18; } & .ob-opt-note { opacity: 1; } & .ob-opt-media .art { max-width: 140px; margin: auto; }
+  & .ob-options--many .ob-opt { padding: 0 0 9px; } & .ob-options--many .ob-opt-text { padding: 0 9px; } & .ob-options--many img { border-bottom: 4px solid #000; }
+  & .ob-options--dates .ob-opt { text-align: center; padding: 9px 2px; } & .ob-options--dates .ob-opt-title { font: 400 22px/1 'Rubik Mono One'; letter-spacing: -0.06em; } & .ob-options--dates .ob-opt-note { font-size: 14px; }
+  & .ob input[type='search'], & .ob input[type='text'], & .ob textarea, & .ob-raw { background: #fff; border: 4px solid #000; border-radius: 0; } & .ob ::placeholder { color: #4a4a4a; }
+  & .ob-tags button { border: 3px solid #000; background: #fff; padding: 4px 11px; font-size: 15.5px; font-weight: 700; } & .ob-tags button[aria-pressed='true'] { background: #000; color: var(--yellow); }
+  & .ob-nav button { border: 4px solid #000; background: #fff; font-weight: 700; opacity: 1; } & .ob-nav .ob-next:not(:disabled) { background: var(--red); color: #fff; box-shadow: 4px 4px 0 #000; } & .ob-nav button:disabled { border-color: #8d8d8d; color: #5b5b5b; }
+  & .ob-summary { position: sticky; top: 72px; background: var(--yellow); border: var(--b) solid #000; border-radius: 34px; padding: 26px 26px 30px; } & .ob-summary::after { content: ''; position: absolute; left: -32px; top: 74px; width: 40px; height: 40px; background: #000; clip-path: polygon(100% 0, 0 30%, 100% 100%); } & .ob-summary::before { content: ''; position: absolute; left: -20px; top: 80px; width: 32px; height: 27px; background: var(--yellow); clip-path: polygon(100% 0, 0 30%, 100% 100%); z-index: 1; }
+  & .ob-summary-title { font-size: 21px; letter-spacing: -0.05em; margin-bottom: 14px; } & .ob-lines > div { display: grid; grid-template-columns: 6em 1fr; gap: 10px; } & .ob-lines dt { opacity: 1; } & .ob-lines dd { font-weight: 700; } & .ob-total { border-top: 4px dotted #000; margin-top: 14px; padding-top: 12px; font-size: 20px; } & .ob-total strong { color: #b00020; } & .ob-fine { font-size: 15.5px; margin-top: 4px; } & .ob-missing { margin-top: 10px; font-weight: 700; color: #b00020; }
+  & .ob-send { margin-top: 16px; } & .ob-send-main { border: 4px solid #000; background: var(--red); color: #fff; font-weight: 700; box-shadow: 4px 4px 0 #000; } & .ob-send-main:hover { translate: 2px 2px; box-shadow: 2px 2px 0 #000; } & .ob-send-wa { background: #000; color: var(--yellow); } & .ob-copy { border: 4px solid #000; background: #fff; }
+  & .pp-weight { margin-top: 30px; font-size: 16.5px; }
+
+  /* ── Останній кадр ── */
+  & .pp-end { position: relative; overflow: clip; border: var(--b) solid #000; margin: 0 var(--pad) var(--gut); padding: clamp(34px, 5vw, 70px) var(--pad); display: grid; justify-items: center; gap: 60px; } & .pp-end > * { position: relative; } & .pp-end .pp-rays { position: absolute; background: repeating-conic-gradient(from 0deg at 50% 40%, #e4002b 0 7.5deg, #ff4d69 7.5deg 15deg); }
+  & .pp-end .pp-bubble { font: inherit; font-size: clamp(25px, 5vw, 74px); padding: clamp(28px, 4vw, 60px) clamp(28px, 6vw, 90px); }
+  & .pp-end ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; } & .pp-end a { display: grid; background: var(--yellow); border: var(--b) solid #000; padding: 12px 20px 14px; color: #000; text-decoration: none; font: 400 clamp(17px, 2vw, 29px)/1.2 'Rubik Mono One'; letter-spacing: -0.06em; box-shadow: 7px 7px 0 #000; } & .pp-end li:nth-child(2) a { background: #fff; } & .pp-end li:nth-child(3) a { background: #7fdcff; } & .pp-end a:hover { translate: 3px 3px; box-shadow: 4px 4px 0 #000; } & .pp-end a span { font: 700 16px/1.4 'Balsamiq Sans'; letter-spacing: 0; }
+  & .pp-end-text { background: #fff; border: 4px solid #000; padding: 16px 22px; } & .pp-end-text p + p { margin-top: 5px; }
+
+  @media (max-width: 1000px) {
+    & .pp-cast > li { grid-column: span 6; } & .pp-next-row { grid-template-columns: minmax(0, 1fr); } & .ob-summary { position: relative; top: 0; } & .ob-summary::before, & .ob-summary::after { display: none; } & .pp-fx ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } & .pp-cast--cake > div { grid-template-columns: 1fr 1fr; } & .pp-cast--cake .pp-role { grid-column: 1 / -1; width: 100%; }
+  }
+  @media (max-width: 760px) {
+    & .pp-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: 62svh auto auto; height: auto; max-height: none; min-height: 0; } & .pp-splash { grid-row: auto; --p: polygon(0 0, 100% 0, 100% 95%, 0 100%); } & .pp-splash h1 { font-size: min(16.2vw, 14svh); left: 5%; } & .pp-splash h1 span + span { margin-left: 0; } & .pp-star { width: 72%; right: 4%; bottom: 1%; } & .pp-boom--hero { width: 44%; left: 1%; bottom: 36%; } & .pp-boom--hero b { font-size: 5.6vw; }
+    & .pp-say { margin: -5svh 0 0; --p: polygon(0 min(24px, 9%), 100% 0, 100% 100%, 0 100%); } & .pp-say > div { padding: 40px 18px 22px; } & .pp-cta { margin: 0; --p: polygon(0 0, 100% 0, 100% 100%, 0 100%); } & .pp-cta > div { padding: 24px 20px; }
+    & .pp-cast > li { grid-column: 1 / -1; } & .pp-cast .pp-actor { width: 210px; } & .pp-cast--cake > div { display: flex !important; } & .pp-cast--cake .pp-bubble { transform: none; padding: 24px; } & .pp-cast--cake .pp-actor { width: 260px; }
+    & .pp-strip > li, & .pp-strip > li:nth-child(n) { flex: 1 1 calc(50% - var(--gut)); height: 172px; } & .pp-strip > li:nth-child(n).is-open { display: block; height: auto; } & .pp-strip .is-open button[data-filling] { height: 290px; border-width: 0 0 var(--b); } & .pp-story { padding: 26px 18px 30px; } & .pp-story .pp-bubble--side > svg { left: 40px; top: -28px; rotate: 170deg; } & .pp-story .pp-boom { width: 118px; } & .pp-story .pp-boom b { font-size: 14px; }
+    & .pp-fx ul { grid-template-columns: minmax(0, 1fr); } & .pp-fx li { grid-template-columns: 0.55fr 1fr; } & .pp-fx h3 { font-size: 15px; } & .pp-boom--fx { width: 130px; top: 14px; right: 10px; } & .pp-boom--fx b { font-size: 15px; } & .pp-filter input { width: 100%; } & .pp-strip .pp-caption { font-size: 15px; padding: 3px 8px; } & .ob { box-shadow: 6px 6px 0 var(--cyan); } & .ob-lines > div { grid-template-columns: 5.4em 1fr; }
+  }
+}
+/* На дотикових екранах немає наведення, тож кадр оживає сам, коли доїжджає до середини. */
+@supports (animation-timeline: view()) {
+  @media (hover: none) and (prefers-reduced-motion: no-preference) { .pp .pp-real { animation: pp-live linear both; animation-timeline: view(); } }
+}
+@keyframes pp-live { 0%, 22% { clip-path: circle(0 at 50% 50%); } 42%, 66% { clip-path: circle(76% at 50% 50%); } 86%, 100% { clip-path: circle(0 at 50% 50%); } }
+@keyframes pp-spin { to { rotate: 360deg; } }
+@keyframes pp-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
+@keyframes pp-pulse { to { scale: 1.07; rotate: -5deg; } }
+@keyframes pp-bob { to { transform: scaleY(1.035) rotate(-1.5deg); } }
+@keyframes pp-shake { 25% { rotate: -4deg; } 50% { rotate: 4deg; } 75% { rotate: -3deg; } }
+@keyframes pp-pop { from { scale: 0.94; } }

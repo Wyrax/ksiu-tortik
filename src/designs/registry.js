@@ -36,4 +36,9 @@ export const designs = [
     colors: ['#0b0b10', '#e8b21e', '#d3d3d5'], bar: { bg: '#0b0b10', fg: '#ffffff', accent: '#e8b21e' },
     load: () => import('./gold/index.jsx'),
   },
+  {
+    id: 'popart', name: { uk: 'Лимонний поп-арт', en: 'Lemon pop art', sq: 'Pop art limoni' },
+    colors: ['#ffe600', '#e4002b', '#00b3f0'], bar: { bg: '#000000', fg: '#ffffff', accent: '#ffe600' },
+    load: () => import('./popart/index.jsx'),
+  },
 ];
