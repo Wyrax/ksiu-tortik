@@ -8,7 +8,7 @@ export const LANGS = [
 export const strings = {
   uk: {
     brand: 'Ксютортик',
-    'shell.designs': 'Варіанти дизайну', 'shell.hide': 'Сховати вкладки', 'shell.show': 'Показати вкладки', 'shell.lang': 'Мова',
+    'shell.designs': 'Варіанти дизайну', 'shell.all': 'Усі дизайни', 'shell.allShort': 'Усі', 'shell.hide': 'Сховати вкладки', 'shell.show': 'Показати вкладки', 'shell.lang': 'Мова',
     'shell.draftLang': '', 'shell.loading': 'Завантажуємо дизайн', 'shell.failed': 'Дизайн не завантажився. Перевірте інтернет і оновіть сторінку.',
     'nav.menu': 'Меню', 'nav.fillings': 'Начинки', 'nav.decor': 'Декор', 'nav.order': 'Замовити', 'nav.contacts': 'Контакти',
     'menu.title': 'Що печемо', 'menu.choose': 'Замовити',
@@ -38,7 +38,7 @@ export const strings = {
   },
   en: {
     brand: 'Ksiutortik',
-    'shell.designs': 'Design options', 'shell.hide': 'Hide tabs', 'shell.show': 'Show tabs', 'shell.lang': 'Language',
+    'shell.designs': 'Design options', 'shell.all': 'All designs', 'shell.allShort': 'All', 'shell.hide': 'Hide tabs', 'shell.show': 'Show tabs', 'shell.lang': 'Language',
     'shell.draftLang': '', 'shell.loading': 'Loading the design', 'shell.failed': 'The design did not load. Check your connection and refresh the page.',
     'nav.menu': 'Menu', 'nav.fillings': 'Fillings', 'nav.decor': 'Decor', 'nav.order': 'Order', 'nav.contacts': 'Contacts',
     'menu.title': 'What we bake', 'menu.choose': 'Order',
@@ -68,7 +68,7 @@ export const strings = {
   },
   sq: {
     brand: 'Ksiutortik',
-    'shell.designs': 'Variantet e dizajnit', 'shell.hide': 'Fshih skedat', 'shell.show': 'Shfaq skedat', 'shell.lang': 'Gjuha',
+    'shell.designs': 'Variantet e dizajnit', 'shell.all': 'Të gjitha dizajnet', 'shell.allShort': 'Të gjitha', 'shell.hide': 'Fshih skedat', 'shell.show': 'Shfaq skedat', 'shell.lang': 'Gjuha',
     'shell.draftLang': 'Përkthimi shqip është ende draft.', 'shell.loading': 'Po ngarkohet dizajni', 'shell.failed': 'Dizajni nuk u ngarkua. Kontrolloni internetin dhe rifreskoni faqen.',
     'nav.menu': 'Menuja', 'nav.fillings': 'Mbushjet', 'nav.decor': 'Dekori', 'nav.order': 'Porosit', 'nav.contacts': 'Kontakte',
     'menu.title': 'Çfarë pjekim', 'menu.choose': 'Porosit',

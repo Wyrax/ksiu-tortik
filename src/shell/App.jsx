@@ -2,6 +2,7 @@ import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { AppProvider } from '../core/AppContext.jsx';
 import { LANGS, localize, translate } from '../core/strings.js';
 import { designs } from '../designs/registry.js';
+import Gallery from './Gallery.jsx';
 import './shell.css';
 
 const pages = Object.fromEntries(designs.map((d) => [d.id, lazy(d.load)]));
@@ -23,6 +24,7 @@ class LoadGuard extends Component {
 export default function App() {
   const [{ design, lang }, setView] = useState(readUrl);
   const [open, setOpen] = useState(true);
+  const [all, setAll] = useState(false);
   const tabs = useRef(null);
   const active = designs.find((d) => d.id === design);
   const t = (k, p) => translate(lang, k, p);
@@ -75,6 +77,11 @@ export default function App() {
           title={t(open ? 'shell.hide' : 'shell.show')} aria-label={t(open ? 'shell.hide' : 'shell.show')}>
           <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
+        {open && (
+          <button type="button" className="shell-grid" aria-haspopup="dialog" aria-label={t('shell.all')} title={t('shell.all')} onClick={() => setAll(true)}>
+            <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M1 1h5v5H1zM8 1h5v5H8zM1 8h5v5H1zM8 8h5v5H8z" fill="currentColor" /></svg><span>{t('shell.allShort')}</span>
+          </button>
+        )}
         <div className="shell-tabs" id="design-tabs" role="tablist" aria-label={t('shell.designs')} ref={tabs} onKeyDown={onKey} hidden={!open}>
           {designs.map((d, i) => (
             <button key={d.id} id={`tab-${d.id}`} type="button" role="tab" aria-selected={d.id === design} aria-controls="design" tabIndex={d.id === design ? 0 : -1}
@@ -90,6 +97,7 @@ export default function App() {
           ))}
         </div>
       </header>
+      {all && <Gallery design={design} lang={lang} t={t} onPick={(id) => go({ design: id })} onClose={() => setAll(false)} />}
       {t('shell.draftLang') && <p className="shell-draft">{t('shell.draftLang')}</p>}
       <div id="design" role="tabpanel" aria-labelledby={`tab-${design}`} data-design={design}>
         <LoadGuard key={design} message={t('shell.failed')}>

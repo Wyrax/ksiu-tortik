@@ -121,3 +121,16 @@ for (const { id } of designs) {
     expect(violations.map((v) => `${v.id}: ${v.nodes.slice(0, 6).map((n) => `${n.target} ${n.any[0]?.message ?? ''}`).join(' | ')}`)).toEqual([]);
   });
 }
+
+test('панель «Усі дизайни» показує мініатюру кожного й відкриває вибраний', async ({ page }) => {
+  await open(page, designs[0].id);
+  await page.getByRole('button', { name: 'Усі дизайни' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Усі дизайни' });
+  await expect(dialog.locator('li')).toHaveCount(designs.length);
+  await expect.poll(() => dialog.locator('img').evaluateAll((all) => all.filter((i) => !i.naturalWidth).length)).toBe(0);
+  const last = designs.at(-1).id;
+  await dialog.locator('li button').last().click();
+  await expect(dialog).toBeHidden();
+  await expect(page.locator(`#design[data-design="${last}"]`)).toBeVisible();
+  expect(page.url()).toContain(`design=${last}`);
+});
