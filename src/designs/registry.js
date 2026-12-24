@@ -76,4 +76,9 @@ export const designs = [
     colors: ['#1c4fd6', '#d4143c', '#ffc52e'], bar: { bg: '#171b30', fg: '#f2f4fb', accent: '#ffc52e' },
     load: () => import('./glass/index.jsx'),
   },
+  {
+    id: 'city', name: { uk: 'Тортоград', en: 'Cake City', sq: 'Qyteti i tortave' },
+    colors: ['#8ed468', '#ffd23f', '#0f55c8'], bar: { bg: '#1b1f5a', fg: '#ffffff', accent: '#ffd23f' },
+    load: () => import('./city/index.jsx'),
+  },
 ];
