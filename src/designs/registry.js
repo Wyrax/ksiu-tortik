@@ -31,4 +31,9 @@ export const designs = [
     colors: ['#8fe8c6', '#6b3fd4', '#ffd23f'], bar: { bg: '#2c1a57', fg: '#ffffff', accent: '#ffd23f' },
     load: () => import('./toy/index.jsx'),
   },
+  {
+    id: 'gold', name: { uk: 'Чорне золото', en: 'Black gold', sq: 'Ari i zi' },
+    colors: ['#0b0b10', '#e8b21e', '#d3d3d5'], bar: { bg: '#0b0b10', fg: '#ffffff', accent: '#e8b21e' },
+    load: () => import('./gold/index.jsx'),
+  },
 ];
