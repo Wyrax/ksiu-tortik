@@ -28,6 +28,18 @@ export const designs = [
     load: () => import('./vinyl/index.jsx'),
   },
   {
+    id: 'durres', name: { uk: 'Листівка з Дурреса', en: 'Postcard from Durrës', sq: 'Kartolinë nga Durrësi' },
+    colors: ['#0097ad', '#ff5b45', '#ffcf3f'], bar: { bg: '#0b1440', fg: '#ffffff', accent: '#ffcf3f' },
+    fonts: { 'Sofia Sans Extra Condensed': ['head', 'names', 'buttons'], Literata: ['text'] },
+    load: () => import('./durres/index.jsx'),
+  },
+  {
+    id: 'paper', name: { uk: 'Паперові вирізки', en: 'Paper cut-outs', sq: 'Prerje letre' },
+    colors: ['#ff5a3c', '#1f3fd6', '#ffb000'], bar: { bg: '#14123a', fg: '#ffffff', accent: '#ff9ec4' },
+    fonts: { 'Shantell Sans': ['head', 'names', 'buttons'], Commissioner: ['text'] },
+    load: () => import('./paper/index.jsx'),
+  },
+  {
     id: 'blueberry', name: { uk: 'Чорничний розріз', en: 'Blueberry slice', sq: 'Prerja boronicë' },
     colors: ['#2a1458', '#a98be0', '#c2297b'], bar: { bg: '#1c0d3f', fg: '#efe6ff', accent: '#f3c969' },
     fonts: { 'Dela Gothic One': ['head'], Onest: ['text'] },
@@ -62,18 +74,6 @@ export const designs = [
     colors: ['#ffe600', '#e4002b', '#00b3f0'], bar: { bg: '#000000', fg: '#ffffff', accent: '#ffe600' },
     fonts: { 'Rubik Mono One': ['head'], 'Balsamiq Sans': ['text'] },
     load: () => import('./popart/index.jsx'),
-  },
-  {
-    id: 'paper', name: { uk: 'Паперові вирізки', en: 'Paper cut-outs', sq: 'Prerje letre' },
-    colors: ['#ff5a3c', '#1f3fd6', '#ffb000'], bar: { bg: '#14123a', fg: '#ffffff', accent: '#ff9ec4' },
-    fonts: { 'Shantell Sans': ['head', 'names', 'buttons'], Commissioner: ['text'] },
-    load: () => import('./paper/index.jsx'),
-  },
-  {
-    id: 'durres', name: { uk: 'Листівка з Дурреса', en: 'Postcard from Durrës', sq: 'Kartolinë nga Durrësi' },
-    colors: ['#0097ad', '#ff5b45', '#ffcf3f'], bar: { bg: '#0b1440', fg: '#ffffff', accent: '#ffcf3f' },
-    fonts: { 'Sofia Sans Extra Condensed': ['head', 'names', 'buttons'], Literata: ['text'] },
-    load: () => import('./durres/index.jsx'),
   },
   {
     id: 'metro', name: { uk: 'Метро смаків', en: 'Flavour metro', sq: 'Metroja e shijeve' },
