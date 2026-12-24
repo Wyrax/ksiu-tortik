@@ -18,9 +18,9 @@ const scrollThrough = (page) => page.evaluate(async () => {
   for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * 0.8) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); }
   scrollTo(0, 0);
 });
-// Елементи з текстом і кнопки, які вилазять за край екрана (крім стрічок, що гортаються).
+// Елементи з текстом і кнопки, які вилазять за край екрана (крім стрічок, що гортаються, і торта, що крутиться).
 const overflowing = (page) => page.evaluate(() => {
-  const inScroller = (el) => { for (let p = el.parentElement; p; p = p.parentElement) { if (p.id === 'design') return false; const o = getComputedStyle(p).overflowX; if (o === 'auto' || o === 'scroll') return true; } return false; };
+  const inScroller = (el) => { for (let p = el.parentElement; p; p = p.parentElement) { if (p.id === 'design') return false; if (p.dataset.pan !== undefined) return true; const o = getComputedStyle(p).overflowX; if (o === 'auto' || o === 'scroll') return true; } return false; };
   const out = [];
   if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`сторінка ${document.documentElement.scrollWidth} > ${innerWidth}`);
   for (const el of document.querySelectorAll('#design :is(h1,h2,h3,h4,p,a,button,label,input,dd,dt,li)')) {
@@ -135,8 +135,8 @@ for (const { id, fonts } of designs) {
   });
 }
 
-// «Чорне золото»: три варіанти блока начинок, доки не обрано один.
-for (const block of [1, 2, 3]) {
+// «Чорне золото»: шість варіантів блока начинок, доки не обрано один.
+for (const block of [1, 2, 3, 4, 5, 6]) {
   test(`gold, блок начинок ${block}: розміри, мови, доступність`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const [width, height, lang] of [[360, 740, 'uk'], [768, 1024, 'sq'], [1120, 800, 'uk'], [1440, 900, 'en']]) {
@@ -162,12 +162,46 @@ for (const block of [1, 2, 3]) {
       await expect(all).toHaveCount(0);
       await page.locator('.gd-none button').click();
       await expect(all).toHaveCount(48);
+      // На торті, що крутиться, видно не всі шматки, тож потрібний спершу шукаємо.
+      if (block === 4) await page.locator('#fillings input[type=search]').fill('тірамісу');
       await page.locator('[data-filling="tiramisu"]').click();
       await page.locator('#fillings [data-order="tiramisu"]').click();
       await expect(page.locator('.ob-summary [data-line="filling"] dd')).toHaveText('Тірамісу');
     }
   });
 }
+
+test('gold, торт, що крутиться: стрілки, клавіатура й вибір навмання', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, 'gold&block=4');
+  const name = page.locator('.gw-text h3'); const picked = page.locator('.gw-ring [aria-pressed="true"]');
+  await expect(name).toHaveText('Апельсинка в чорниці');
+  await page.getByRole('button', { name: 'Наступний шматок' }).click();
+  await expect(name).toHaveText('Банан полуниця');
+  await picked.focus();
+  await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft');
+  await expect(name).toHaveText('Апельсин чорниця');
+  await expect(picked).toBeFocused();
+  await page.getByRole('button', { name: 'Хай вирішить торт' }).click();
+  await expect(name).not.toHaveText('Апельсин чорниця');
+});
+
+test('gold, шампанське: бульбашки не налазять одна на одну й на текст', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [390, 1120, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page, 'gold&block=5');
+    for (const act of [null, '[data-filling="truffle"]', '[data-tag="citrus"]']) {
+      if (act) await page.locator(`#fillings ${act}`).click();
+      const worst = () => page.evaluate(() => {
+        const b = [...document.querySelectorAll('.gp-field li:not(.is-gone)')].map((e) => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, r.width / 2]; });
+        const text = Math.max(0, ...(innerWidth > 1100 ? [...document.querySelectorAll('.gp-text, .gd-fl--5 .gd-filter')].map((e) => e.getBoundingClientRect().right) : []));
+        return Math.max(...b.flatMap((p, i) => [text - (p[0] - p[2]), ...b.slice(i + 1).map((q) => p[2] + q[2] - Math.hypot(p[0] - q[0], p[1] - q[1]))]));
+      });
+      await expect.poll(worst, { message: `${width} ${act}` }).toBeLessThan(3);
+    }
+  }
+});
 
 test('панель «Усі дизайни» показує мініатюру кожного й відкриває вибраний', async ({ page }) => {
   await open(page, designs[0].id);

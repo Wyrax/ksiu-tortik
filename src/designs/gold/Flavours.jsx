@@ -6,9 +6,13 @@ import { Photo } from '../../core/Photo.jsx';
 import { Reel } from './Reel.jsx';
 import { CandyBox } from './CandyBox.jsx';
 import { Lipsticks } from './Lipsticks.jsx';
+import { CakeWheel } from './CakeWheel.jsx';
+import { Bubbles } from './Bubbles.jsx';
+import { Necklace } from './Necklace.jsx';
 import './flavours.css';
+import './flavours-more.css';
 
-// Три варіанти блока начинок на вибір. Обраний лишається, решту разом із перемикачем прибрати.
+// Шість варіантів блока начинок на вибір. Обраний лишається, решту разом із перемикачем прибрати.
 const variants = {
   1: { View: Reel, label: { uk: 'Золота плівка', en: 'Golden film', sq: 'Filmi i artë' }, title: { uk: 'Кіно в кольорі', en: 'Now in colour', sq: 'Film me ngjyra' },
     lead: { uk: '48 кадрів, і кожен можна з’їсти. Оберіть кадр, і він вийде на екран.', en: '48 frames, all of them edible. Pick one and it goes up on the screen.', sq: '48 kuadro, të gjitha për t’u ngrënë. Zgjidhni një dhe del në ekran.' } },
@@ -16,6 +20,12 @@ const variants = {
     lead: { uk: 'Кожна цукерка тут — начинка для вашого торта. Оберіть одну й подивіться на неї в розрізі.', en: 'Every sweet here is a filling for your cake. Pick one to see it sliced open.', sq: 'Çdo ëmbëlsirë këtu është një mbushje për tortën tuaj. Zgjidhni një dhe shihni prerjen.' } },
   3: { View: Lipsticks, label: { uk: 'Помади', en: 'Lipsticks', sq: 'Buzëkuqët' }, title: { uk: '48 відтінків смаку', en: '48 shades of flavour', sq: '48 nuanca shijeje' },
     lead: { uk: 'Кожна помада пофарбована справжнім тортом. Який відтінок вам пасує?', en: 'Every lipstick is coloured by a real cake. Which shade suits you?', sq: 'Çdo buzëkuq ka ngjyrën e një torte të vërtetë. Cila nuancë ju shkon?' } },
+  4: { View: CakeWheel, label: { uk: 'Торт, що крутиться', en: 'Spinning cake', sq: 'Torta që rrotullohet' }, title: { uk: 'Торт на 48 шматків', en: 'A cake in 48 slices', sq: 'Torta me 48 feta' },
+    lead: { uk: 'У кожного шматка своя начинка. Крутіть торт, доки не зупинитеся на своїй.', en: 'Every slice has its own filling. Spin the cake until you land on yours.', sq: 'Çdo fetë ka mbushjen e vet. Rrotullojeni tortën derisa të gjeni tuajën.' } },
+  5: { View: Bubbles, label: { uk: 'Шампанське', en: 'Champagne', sq: 'Shampanja' }, title: { uk: 'За смак!', en: 'Cheers to flavour!', sq: 'Gëzuar shijet!' },
+    lead: { uk: '48 начинок спливають, мов бульбашки в келиху. Торкніться тієї, що сподобалася, і вона виросте.', en: '48 fillings rise like bubbles in a glass. Touch the one you like and watch it grow.', sq: '48 mbushje ngjiten si flluskat në gotë. Prekni atë që ju pëlqen dhe do të rritet.' } },
+  6: { View: Necklace, label: { uk: 'Намисто', en: 'Necklace', sq: 'Gjerdani' }, title: { uk: 'Коштовні смаки', en: 'Precious flavours', sq: 'Shije të çmuara' },
+    lead: { uk: '48 каменів, і кожен огранений із фото справжнього торта. Приміряйте свій.', en: '48 jewels, each cut from a photo of a real cake. Try yours on.', sq: '48 gurë, secili i prerë nga fotoja e një torte të vërtetë. Provoni tuajin.' } },
 };
 const choose = { uk: 'Який варіант блока лишити?', en: 'Which version of this block to keep?', sq: 'Cilin variant të bllokut të mbajmë?' };
 
@@ -28,6 +38,9 @@ function useVariant() {
   return [v, (n) => { try { localStorage.setItem(KEY, n); } catch { /* приватний режим */ } setV(n); }];
 }
 
+/** М'який перенос у найдовшому слові, щоб воно влазило під маленьке фото. */
+export const soft = (s) => s.replace('Карамелізований', 'Карамелі\u00ADзований');
+
 /** Назва, опис і кнопка обраної начинки. */
 export function Picked({ f, className, short }) {
   const { t, x, startOrder } = useApp();
@@ -37,8 +50,8 @@ export function Picked({ f, className, short }) {
   );
 }
 /** На телефоні обране їде внизу екрана, поки гортаєш список. */
-export function Pocket({ f }) {
-  return <div className="gd-pocket"><Photo id={f.id} sizes="120px" /><Picked f={f} short /></div>;
+export function Pocket({ f, children }) {
+  return <div className="gd-pocket">{children ?? <Photo id={f.id} sizes="120px" />}<Picked f={f} short /></div>;
 }
 
 export function Flavours() {
