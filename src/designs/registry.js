@@ -51,4 +51,9 @@ export const designs = [
     colors: ['#0097ad', '#ff5b45', '#ffcf3f'], bar: { bg: '#0b1440', fg: '#ffffff', accent: '#ffcf3f' },
     load: () => import('./durres/index.jsx'),
   },
+  {
+    id: 'metro', name: { uk: 'Метро смаків', en: 'Flavour metro', sq: 'Metroja e shijeve' },
+    colors: ['#ffd200', '#e4003a', '#0072ce'], bar: { bg: '#111111', fg: '#ffffff', accent: '#ffd200' },
+    load: () => import('./metro/index.jsx'),
+  },
 ];

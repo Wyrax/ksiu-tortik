@@ -50,6 +50,13 @@ export default function App() {
     if (tab) row.scrollTo({ left: tab.offsetLeft - row.clientWidth / 2 + tab.clientWidth / 2, behavior: 'smooth' });
   }, [design, lang]);
 
+  useEffect(() => {
+    const row = tabs.current;
+    const wheel = (e) => { if (e.deltaY && row.scrollWidth > row.clientWidth) { e.preventDefault(); row.scrollLeft += e.deltaY; } };
+    row?.addEventListener('wheel', wheel, { passive: false });
+    return () => row?.removeEventListener('wheel', wheel);
+  }, []);
+
   const onKey = (e) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!step) return;
