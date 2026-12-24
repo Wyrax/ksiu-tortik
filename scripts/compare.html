@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- Лише для роботи: сайт на комп'ютері й телефоні поруч. Відкрити під час npm run dev: http://localhost:5173/scripts/compare.html?design=metro&lang=uk
+     У збірку для GitHub Pages не потрапляє. -->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Комп'ютер і телефон поруч</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; background: #26262c; color: #fff; font: 500 14px/1.3 system-ui, 'Segoe UI', sans-serif; }
+  body { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding: 10px 16px; }
+  label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  input, select { accent-color: #6cc8ff; font: inherit; }
+  select { padding: 5px 8px; border-radius: 7px; border: 0; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; padding: 0 16px 16px; min-height: 0; }
+  .only main { grid-template-columns: 1fr; justify-items: center; }
+  .only #wide { display: none; }
+  .view { position: relative; overflow: hidden; background: #fff; }
+  #wide { border-radius: 8px; }
+  #phone { align-self: start; border-radius: 40px; outline: 9px solid #050507; margin: 9px; }
+  iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <label>Телефон <select id="size"><option value="390x844">iPhone 390 × 844</option><option value="360x740">Малий Android 360 × 740</option><option value="430x932">Великий 430 × 932</option></select></label>
+  <label><input type="checkbox" id="together" checked> Гортати разом</label>
+  <label><input type="checkbox" id="only"> Лише телефон</label>
+</header>
+<main>
+  <div class="view" id="wide"><iframe title="Комп'ютер"></iframe></div>
+  <div class="view" id="phone"><iframe title="Телефон"></iframe></div>
+</main>
+<script type="module">
+  const $ = (id) => document.getElementById(id);
+  const frames = [...document.querySelectorAll('iframe')];
+  const [wide, phone] = frames;
+  const WIDE = 1440;
+
+  function fit() {
+    const main = document.querySelector('main');
+    const height = main.clientHeight - 16;
+    const [w, h] = $('size').value.split('x').map(Number);
+    const k = Math.min(1, (height - 18) / h);
+    Object.assign(phone.style, { width: `${w}px`, height: `${h}px`, transform: `scale(${k})` });
+    Object.assign($('phone').style, { width: `${w * k}px`, height: `${h * k}px` });
+    const s = $('wide').clientWidth / WIDE;
+    if (s) Object.assign(wide.style, { width: `${WIDE}px`, height: `${height / s}px`, transform: `scale(${s})` });
+  }
+
+  // Дизайн і мова: що обрали в одному вікні, те саме відкриваємо в іншому.
+  let shown = location.search || '?design=blueberry&lang=uk';
+  for (const f of frames) f.src = `/${shown}`;
+  const search = (f) => { try { return f.contentWindow.location.search; } catch { return ''; } };
+  const ready = (f) => f.contentDocument?.querySelector('#design h1');
+  setInterval(() => {
+    if (!frames.every(ready)) return;
+    const changed = frames.find((f) => search(f) !== shown);
+    if (!changed) return;
+    const design = (q) => new URLSearchParams(q).get('design');
+    const moved = design(search(changed)) !== design(shown);
+    shown = search(changed);
+    history.replaceState(null, '', shown);
+    for (const f of frames) if (search(f) !== shown) {
+      f.contentWindow.history.replaceState(null, '', shown);
+      f.contentWindow.dispatchEvent(new PopStateEvent('popstate'));
+      if (moved) f.contentWindow.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, 200);
+
+  // Прокрутка: розділи різної висоти, тож зіставляємо їх за початками.
+  const marks = (f) => {
+    const { contentDocument: d, contentWindow: w } = f;
+    const max = d.documentElement.scrollHeight - w.innerHeight;
+    const tops = ['menu', 'fillings', 'decor', 'order', 'contacts'].map((id) => Math.min(max, (d.getElementById(id)?.getBoundingClientRect().top ?? 0) + w.scrollY - 50));
+    return [0, ...tops, max];
+  };
+  let leader = null;
+  const follow = (from) => {
+    if (from !== leader || !$('together').checked || !frames.every(ready)) return;
+    const to = frames.find((f) => f !== from);
+    const a = marks(from), b = marks(to), y = from.contentWindow.scrollY;
+    let i = 0;
+    while (i < a.length - 2 && y >= a[i + 1]) i++;
+    const part = a[i + 1] > a[i] ? Math.min(1, (y - a[i]) / (a[i + 1] - a[i])) : 0;
+    to.contentWindow.scrollTo({ top: b[i] + part * (b[i + 1] - b[i]), behavior: 'instant' });
+  };
+  for (const f of frames) f.addEventListener('load', () => {
+    const w = f.contentWindow;
+    if (f === phone) f.contentDocument.documentElement.style.scrollbarWidth = 'none'; // на телефоні смуга прокрутки не забирає ширину
+    for (const type of ['pointermove', 'pointerdown', 'wheel', 'keydown', 'touchstart']) w.addEventListener(type, () => { leader = f; }, { passive: true, capture: true });
+    w.addEventListener('scroll', () => follow(f), { passive: true });
+  });
+
+  $('size').onchange = fit;
+  $('only').onchange = () => { document.body.classList.toggle('only', $('only').checked); fit(); };
+  addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>
