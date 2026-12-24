@@ -91,4 +91,9 @@ export const designs = [
     colors: ['#111111', '#ffffff', '#8a8a8a'], bar: { bg: '#ffffff', fg: '#111111', accent: '#111111' },
     load: () => import('./manual/index.jsx'),
   },
+  {
+    id: 'garden', name: { uk: 'Город тортів', en: 'Cake garden', sq: 'Kopshti i tortave' },
+    colors: ['#ffcb1f', '#3aa52f', '#e5262c'], bar: { bg: '#43230f', fg: '#ffffff', accent: '#ffcb1f' },
+    load: () => import('./garden/index.jsx'),
+  },
 ];
