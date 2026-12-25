@@ -11,6 +11,7 @@ async function open(page, design, lang = 'uk') {
   page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
   await page.goto(`?design=${design}&lang=${lang}`);
   await page.locator('#design .ob').waitFor();
+  await page.evaluate(() => document.fonts.ready);
   return problems;
 }
 // Прокручуємо сторінку, щоб спрацювали появи й підвантажились фото.
@@ -135,8 +136,8 @@ for (const { id, fonts } of designs) {
   });
 }
 
-// «Чорне золото»: шість варіантів блока начинок, доки не обрано один.
-for (const block of [1, 2, 3, 4, 5, 6]) {
+// «Чорне золото»: дванадцять варіантів блока начинок, доки не обрано один.
+for (const block of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
   test(`gold, блок начинок ${block}: розміри, мови, доступність`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const [width, height, lang] of [[360, 740, 'uk'], [768, 1024, 'sq'], [1120, 800, 'uk'], [1440, 900, 'en']]) {
@@ -162,8 +163,8 @@ for (const block of [1, 2, 3, 4, 5, 6]) {
       await expect(all).toHaveCount(0);
       await page.locator('.gd-none button').click();
       await expect(all).toHaveCount(48);
-      // На торті, що крутиться, видно не всі шматки, тож потрібний спершу шукаємо.
-      if (block === 4) await page.locator('#fillings input[type=search]').fill('тірамісу');
+      // На торті, дискокулі та стіні видно не всі начинки, тож потрібну спершу шукаємо.
+      if ([4, 8, 12].includes(block)) await page.locator('#fillings input[type=search]').fill('тірамісу');
       await page.locator('[data-filling="tiramisu"]').click();
       await page.locator('#fillings [data-order="tiramisu"]').click();
       await expect(page.locator('.ob-summary [data-line="filling"] dd')).toHaveText('Тірамісу');
@@ -201,6 +202,97 @@ test('gold, шампанське: бульбашки не налазять од�
       await expect.poll(worst, { message: `${width} ${act}` }).toBeLessThan(3);
     }
   }
+});
+
+test('gold, глянець: гортання куточками й зі змісту', async ({ page }) => {
+  await open(page, 'gold&block=7');
+  const name = page.locator('.gm-mag > .gm-story h3');
+  await page.getByRole('button', { name: 'Гортати далі' }).click();
+  await expect(name).toHaveText('Банан полуниця');
+  await page.getByRole('button', { name: 'Гортати назад' }).click();
+  await expect(name).toHaveText('Апельсинка в чорниці');
+  await page.locator('.gm-list [data-filling="snickers"]').click();
+  await expect(name).toHaveText('Снікерс');
+  await expect(page.locator('.gm-leaf')).toHaveCount(0);
+  await expect(page.locator('.gm-mag')).toBeInViewport({ ratio: 0.5 });
+});
+
+test('gold, дискокуля: крутиться мишею, а Tab повертає дзеркальце до людини', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, 'gold&block=8');
+  const stage = page.locator('.gk-stage'); await stage.scrollIntoViewIfNeeded();
+  const turn = () => page.locator('.gk-ball').getAttribute('style'); const before = await turn();
+  const r = await stage.boundingBox(); const [x, y] = [r.x + r.width / 2, r.y + r.height / 2];
+  await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x - 240, y, { steps: 8 }); await page.mouse.up();
+  expect(await turn()).not.toBe(before);
+  await expect(page.locator('.gk-text h3')).toHaveText('Апельсинка в чорниці');
+  // Під будь-яким кутом курсор влучає в кожне дзеркальце, що дивиться на глядача.
+  const missed = () => page.evaluate(() => [...document.querySelectorAll('.gk-ball li:has(button)')].filter((li) => { const m = new DOMMatrix(getComputedStyle(li).transform); if (m.m33 < 0.75) return false; const q = li.getBoundingClientRect(); const hit = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2); return hit && !li.contains(hit); }).length);
+  for (const [rx, ry] of [[-46, -90], [0, 0], [46, 90], [-46, 180], [20, 270], [0, 35]]) {
+    await page.locator('.gk-ball').evaluate((e, [a, b]) => { e.style.setProperty('--rx', `${a}deg`); e.style.setProperty('--ry', `${b}deg`); }, [rx, ry]);
+    await expect.poll(missed, { message: `${rx} ${ry}` }).toBe(0);
+  }
+  await page.locator('.gk-ball [data-filling]').first().focus();
+  for (let i = 0; i < 12; i += 1) {
+    await page.keyboard.press('Tab');
+    const seen = () => page.evaluate(() => { const b = document.activeElement; const q = b.getBoundingClientRect(); return document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2)?.closest('button') === b; });
+    await expect.poll(seen, { message: `дзеркальце ${i}` }).toBe(true);
+  }
+});
+
+test('gold, пасьянс: кожну карту видно й можна натиснути, навмання дає іншу', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [390, 1120, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page, 'gold&block=9');
+    await expect(page.locator('.gs-pile')).toHaveCount(6);
+    const hidden = await page.locator('.gs-pile [data-filling]').evaluateAll((all) => all.filter((b) => { b.scrollIntoView({ block: 'center' }); const q = b.getBoundingClientRect(); return document.elementFromPoint(q.x + q.width / 2, q.y + 20) !== b; }).map((b) => b.dataset.filling));
+    expect(hidden, `${width}`).toEqual([]);
+  }
+  await page.getByRole('button', { name: 'Витягнути навмання' }).click();
+  await expect(page.locator('.gs-text h3')).not.toHaveText('Апельсинка в чорниці');
+});
+
+test('gold, поцілунки: обрані губи розкриваються там, де їх торкнулися', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, 'gold&block=10');
+  for (const id of ['tiramisu', 'peach', 'apricot']) {
+    await page.locator(`.gz [data-filling="${id}"]`).click();
+    await expect(page.locator(`.gz .is-open [data-filling="${id}"]`)).toBeInViewport({ ratio: 0.9 });
+  }
+});
+
+test('gold, від А до Я: слова за абеткою обраної мови', async ({ page }) => {
+  for (const [lang, first, last] of [['uk', 'Абрикоска', 'Ягода лимон'], ['en', null, null], ['sq', null, null]]) {
+    await open(page, 'gold&block=11', lang);
+    const all = await page.locator('.gt-words button').allTextContents();
+    const bare = (s) => s.replace(/['’]/g, '');
+    expect(all).toEqual([...all].sort((a, b) => new Intl.Collator(lang).compare(bare(a), bare(b))));
+    if (first) expect([all[0], all.at(-1)]).toEqual([first, last]);
+  }
+});
+
+test('gold, безкрая стіна: у рамці завжди обрана начинка', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const problems = await open(page, 'gold&block=12');
+  const stage = page.locator('.gv-stage'); const toStage = () => stage.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  const framed = () => page.evaluate(() => { const q = document.querySelector('.gv-frame').getBoundingClientRect(); const b = document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2).closest('button'); return [b.dataset.filling, b.getAttribute('aria-pressed')]; });
+  for (const tag of ['all', 'coffee', 'berry']) {
+    await page.locator(`#fillings [data-tag="${tag}"]`).click(); await toStage();
+    // Рамка тримає обране; зсув стіни доходить до екрана на наступному кадрі, тому чекаємо.
+    const held = (message) => expect.poll(async () => (await framed())[1], { message }).toBe('true');
+    const r = await stage.boundingBox(); await held(tag); const [was] = await framed();
+    await page.mouse.move(r.x + 800, r.y + 300); await page.mouse.down(); await page.mouse.move(r.x + 400, r.y + 480, { steps: 8 }); await page.mouse.up();
+    await expect.poll(async () => (await framed())[0]).not.toBe(was); await held(`${tag}: потягнули`);
+    await page.locator('.gv-stage [tabindex="0"]').focus();
+    for (const key of ['ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowUp']) {
+      const [from] = await framed(); await page.keyboard.press(key);
+      await expect.poll(async () => (await framed())[0], { message: `${tag}: ${key}` }).not.toBe(from); await held(`${tag}: ${key}`);
+      await expect(page.locator(`.gv-stage [data-filling="${(await framed())[0]}"]`)).toBeFocused();
+    }
+  }
+  expect(problems).toEqual([]);
 });
 
 test('панель «Усі дизайни» показує мініатюру кожного й відкриває вибраний', async ({ page }) => {
